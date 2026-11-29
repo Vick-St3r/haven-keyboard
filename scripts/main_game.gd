@@ -1,6 +1,6 @@
 extends Node
 
-signal reportcard(grade: String, wpm: float, sec: float, accuracy: float)
+signal reportcard(grade: String, wpm: float, sec: float, accuracy: float, score: float)
 
 @onready var textedit = $TextEdit
 var targetText = "";
@@ -24,6 +24,7 @@ var previous_length: int = 0
 var wpm: int = 0
 var characters_already_typed = 0;
 var minutes: float = 0.0
+var score: float = 0.0
 
 @onready var wpmnote = $stickynote/wpm
 @onready var accuracy_note = $stickynote/accuracy
@@ -122,14 +123,15 @@ func _process(delta: float) -> void:
 	wpm = (total_characters_typed/5)/(minutes +0.000001)
 	wpmnote.text = "WPM: \n" + str(wpm)
 	accuracy_note.text = "Accuracy: \n" + str(roundi(textedit.accuracy)) + "%"
+	score = wpm * textedit.accuracy
 	
-	if wpm >= 80:
+	if score >= 8000:
 		grade.text = "A"
-	elif wpm >= 70: 
+	elif score >= 7000: 
 		grade.text = "B"
-	elif wpm >= 60: 
+	elif score >= 6000: 
 		grade.text = "C"
-	elif wpm >= 50: 
+	elif score >= 5000: 
 		grade.text = "D"
 	else:
 		grade.text = "F"
@@ -137,10 +139,7 @@ func _process(delta: float) -> void:
 	# player loses
 	if timeLeft <= 0:
 		grade.text = "F";
-		Signalsender.final_grade = grade.text
-		Signalsender.final_wpm = wpm
-		Signalsender.final_sec = sec
-		Signalsender.final_accuracy = textedit.accuracy
+		sendvariables()
 		get_tree().change_scene_to_file("res://scenes/score.tscn")
 
 func _on_text_edit_text_changed() -> void:
@@ -168,10 +167,7 @@ func goToNextSentence():
 	# win condition
 	# end game once the player finishes the last sentence
 	if curSentence >= originalSentences.size():
-		Signalsender.final_grade = grade.text
-		Signalsender.final_wpm = wpm
-		Signalsender.final_sec = sec
-		Signalsender.final_accuracy = textedit.accuracy
+		sendvariables()
 		get_tree().change_scene_to_file("res://scenes/score.tscn")
 	else:
 		setTargetText(scrambledSentences[curSentence].strip_edges() + ".")
@@ -196,6 +192,13 @@ func cloneTextResources():
 		var to = textFilesUserPath.path_join(file)
 		DirAccess.copy_absolute(from, to)
 
+### edit first line + signalsender.gd + score.tscn aswell
+func sendvariables():
+	Signalsender.final_grade = grade.text
+	Signalsender.final_wpm = wpm
+	Signalsender.final_sec = sec
+	Signalsender.final_accuracy = textedit.accuracy
+	Signalsender.final_score = score
 
 #func updateTextDisplay():
 	#targetTextDisplay.clear()

@@ -8,9 +8,12 @@
 [ext_resource type="Texture2D" uid="uid://71xhl7ul8is4" path="res://assets/hand/handframe1.png" id="5_wi4c7"]
 [ext_resource type="Texture2D" uid="uid://drubkmm0fqx7o" path="res://assets/hand/handframe2.png" id="6_70vka"]
 [ext_resource type="Texture2D" uid="uid://cveluhx3ch4iu" path="res://assets/hand/handframe3.png" id="7_2l77h"]
+[ext_resource type="Texture2D" uid="uid://bk6ard5xlkxcb" path="res://assets/maingame/gradeuifixed.png" id="7_vnsdt"]
 [ext_resource type="Texture2D" uid="uid://baqgtxa0ase7l" path="res://assets/maingame/wpmmm.png" id="8_5cypo"]
 [ext_resource type="Texture2D" uid="uid://b8qgyay5rndat" path="res://assets/maingame/stopwatch.png" id="9_2l77h"]
-[ext_resource type="Texture2D" uid="uid://b7kgnjo035t42" path="res://assets/maingame/gradeui.png" id="10_nqdth"]
+[ext_resource type="Texture2D" uid="uid://0q2frksy0tac" path="res://assets/red circle/circle1.png" id="9_ikqpi"]
+[ext_resource type="Texture2D" uid="uid://bmwekwkdb1b0n" path="res://assets/red circle/circle2.png" id="10_5luka"]
+[ext_resource type="Texture2D" uid="uid://bq0tlbq2pxddf" path="res://assets/red circle/circle3.png" id="11_yu8cv"]
 [ext_resource type="PackedScene" uid="uid://dyhusmoefy2au" path="res://scenes/camerashake.tscn" id="12_o6v7o"]
 [ext_resource type="PackedScene" uid="uid://cuy2k07mfyh73" path="res://scenes/shaders.tscn" id="13_wjob3"]
 [ext_resource type="AudioStream" uid="uid://bcqhgtsi7yhcl" path="res://assets/audio/soundtrack.wav" id="14_8xp80"]
@@ -29,6 +32,23 @@ animations = [{
 }],
 "loop": 1,
 "name": &"hand",
+"speed": 4.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_isi07"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_ikqpi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_5luka")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_yu8cv")
+}],
+"loop": 1,
+"name": &"default",
 "speed": 4.0
 }]
 
@@ -71,7 +91,7 @@ frame_progress = 0.84375477
 [node name="grade" type="TextureRect" parent="." unique_id=618326113]
 offset_right = 1152.0
 offset_bottom = 648.0
-texture = ExtResource("10_nqdth")
+texture = ExtResource("7_vnsdt")
 
 [node name="actualgrade" type="Label" parent="grade" unique_id=2145065636]
 layout_mode = 0
@@ -83,6 +103,11 @@ theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_fonts/font = ExtResource("2_72e8q")
 theme_override_font_sizes/font_size = 72
 text = "C"
+
+[node name="redcircle" type="AnimatedSprite2D" parent="grade" unique_id=1771461660]
+position = Vector2(572, 322)
+sprite_frames = SubResource("SpriteFrames_isi07")
+autoplay = "default"
 
 [node name="stickynote" type="Sprite2D" parent="." unique_id=1689418433]
 position = Vector2(183, 209)
@@ -123,7 +148,7 @@ theme_override_font_sizes/font_size = 28
 text = "Accuracy:"
 
 [node name="clock" type="Sprite2D" parent="." unique_id=1052357420]
-position = Vector2(93, 529)
+position = Vector2(1021, 53)
 texture = ExtResource("9_2l77h")
 
 [node name="time" type="Label" parent="clock" unique_id=1191286392]

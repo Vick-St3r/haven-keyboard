@@ -9,6 +9,7 @@ var grade: String
 var wpm: float
 var sec: float
 var accuracy: float
+var score: float
 
 @onready var wpmchar = $reportcard/wpmdesc/wpmchar
 @onready var wpmfeed = $reportcard/wpmdesc/wpmfeed
@@ -28,11 +29,13 @@ func _ready() -> void:
 	wpm = Signalsender.final_wpm
 	sec = Signalsender.final_sec
 	accuracy = Signalsender.final_accuracy
+	score = Signalsender.final_score
 	
 	print("Grade: ", grade)
 	print("WPM: ", wpm)
 	print("Time: ", sec)
-	print("Accuracy: ", sec)
+	print("Accuracy: ", accuracy)
+	print("Score: ", score)
 	
 	gradetext.text = str(grade)
 	wpmtext.text = str(int(wpm))

@@ -2,6 +2,7 @@ extends TextEdit
 @onready var main_game: Node = $".."
 @onready var camera: Camera2D = $"../Camera2D"
 @onready var particles: CPUParticles2D = $CPUParticles2D
+@onready var cheatsheet = $"../lefthand"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -142,6 +143,10 @@ func get_word_start_indices(text):
 
 func update_highlights():
 	if main_game.badSentenceDone:
+		cheatsheet.visible = true
+		cheatsheet.play("intro")
+		await cheatsheet.animation_finished
+		cheatsheet.play("idle")
 		syntax_highlighter = WordsHighlighter.new()
 	else:
 		syntax_highlighter = SpellingHighlighter.new()

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://71xhl7ul8is4"
-path="res://.godot/imported/handframe1.png-64eda03e3004fdb4c66ea070f3cab05a.ctex"
+uid="uid://cryvswybk82o4"
+path="res://.godot/imported/LEFTHANDnine.png-a6eb082011689adf89ac7bb925ee5be7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/hand/handframe1.png"
-dest_files=["res://.godot/imported/handframe1.png-64eda03e3004fdb4c66ea070f3cab05a.ctex"]
+source_file="res://assets/lefthand/LEFTHANDnine.png"
+dest_files=["res://.godot/imported/LEFTHANDnine.png-a6eb082011689adf89ac7bb925ee5be7.ctex"]
 
 [params]
 

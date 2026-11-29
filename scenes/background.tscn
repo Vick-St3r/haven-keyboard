@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://csh70pvxvbjwu" path="res://scenes/button.tscn" id="6_wax1t"]
 [ext_resource type="PackedScene" uid="uid://gumgjbv6ikxh" path="res://scenes/buttonconfig.tscn" id="7_1tmhi"]
 [ext_resource type="PackedScene" uid="uid://cjy6bekpqojnp" path="res://scenes/credits.tscn" id="8_l5f8m"]
-[ext_resource type="AudioStream" uid="uid://c4t1m7mksa24j" path="res://assets/audio/intro.wav" id="9_6vm3t"]
+[ext_resource type="AudioStream" uid="uid://bwmeklxqgmwf" path="res://assets/audio/idk.wav" id="9_6vm3t"]
 
 [node name="background" type="Node" unique_id=1953703789]
 script = ExtResource("1_l5f8m")

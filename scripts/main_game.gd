@@ -8,6 +8,7 @@ var targetText = "";
 @onready var timertext = $clock/time
 @onready var animation_player: AnimationPlayer = $Shaders/AnimationPlayer
 @onready var camera: Camera2D = $Camera2D
+@onready var cheatsheet = $lefthand
 
 const textFilesResourcePath = "res://texts/"
 const textFilesUserPath = "user://texts/"
@@ -162,6 +163,9 @@ func setTargetText(newText):
 	textedit.update_highlights()
 
 func goToNextSentence():
+	cheatsheet.play("outro")
+	await cheatsheet.animation_finished
+	cheatsheet.visible = false
 	curSentence += 1;
 	badSentenceDone = false
 	# win condition

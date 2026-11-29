@@ -278,7 +278,19 @@ hue_variation_curve = SubResource("Curve_sp04v")
 visible = false
 position = Vector2(578, 327)
 sprite_frames = SubResource("SpriteFrames_13qdw")
-animation = &"intro"
+animation = &"idle"
+frame = 4
+frame_progress = 0.07071802
+
+[node name="correctext" type="Label" parent="lefthand" unique_id=1631448157]
+offset_left = -375.0
+offset_top = 128.0
+offset_right = -334.0
+offset_bottom = 151.0
+rotation = 0.08726646
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_72e8q")
+text = "Aaaaa"
 
 [node name="Camera2D" parent="." unique_id=306515462 instance=ExtResource("12_o6v7o")]
 anchor_mode = 0

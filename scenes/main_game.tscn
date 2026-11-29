@@ -26,6 +26,7 @@
 [ext_resource type="Texture2D" uid="uid://cnbojgs8qrgr4" path="res://assets/lefthand/lefthandone.png" id="14_6vdpn"]
 [ext_resource type="Texture2D" uid="uid://c0ndpo1nmbuxw" path="res://assets/lefthand/lefthandtwo.png" id="15_jmxl0"]
 [ext_resource type="Texture2D" uid="uid://dimdordoobb8y" path="res://assets/lefthand/lefthandthree.png" id="16_sgdes"]
+[ext_resource type="Script" uid="uid://bpdvwaxxws44j" path="res://scripts/lefthand.gd" id="25_dcudo"]
 [ext_resource type="AudioStream" uid="uid://d2ihrt0qctaox" path="res://assets/audio/sinister_smith.ogg" id="27_x3ega"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
@@ -118,9 +119,6 @@ animations = [{
 "speed": 4.0
 }, {
 "frames": [{
-"duration": 1.0,
-"texture": ExtResource("16_sgdes")
-}, {
 "duration": 1.0,
 "texture": ExtResource("15_jmxl0")
 }, {
@@ -278,19 +276,19 @@ hue_variation_curve = SubResource("Curve_sp04v")
 visible = false
 position = Vector2(578, 327)
 sprite_frames = SubResource("SpriteFrames_13qdw")
-animation = &"idle"
-frame = 4
-frame_progress = 0.07071802
+animation = &"intro"
+script = ExtResource("25_dcudo")
 
 [node name="correctext" type="Label" parent="lefthand" unique_id=1631448157]
-offset_left = -375.0
-offset_top = 128.0
-offset_right = -334.0
-offset_bottom = 151.0
-rotation = 0.08726646
+offset_left = -367.0
+offset_top = 127.0
+offset_right = -62.12143
+offset_bottom = 150.0
+rotation = 0.06981317
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("2_72e8q")
 text = "Aaaaa"
+autowrap_mode = 3
 
 [node name="Camera2D" parent="." unique_id=306515462 instance=ExtResource("12_o6v7o")]
 anchor_mode = 0
@@ -302,3 +300,4 @@ stream = ExtResource("27_x3ega")
 autoplay = true
 
 [connection signal="text_changed" from="TextEdit" to="." method="_on_text_edit_text_changed"]
+[connection signal="frame_changed" from="lefthand" to="lefthand" method="_on_frame_changed"]

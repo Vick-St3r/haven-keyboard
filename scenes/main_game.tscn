@@ -21,7 +21,6 @@
 [ext_resource type="Texture2D" uid="uid://bq0tlbq2pxddf" path="res://assets/red circle/circle3.png" id="11_yu8cv"]
 [ext_resource type="PackedScene" uid="uid://dyhusmoefy2au" path="res://scenes/camerashake.tscn" id="12_o6v7o"]
 [ext_resource type="Texture2D" uid="uid://cryvswybk82o4" path="res://assets/lefthand/LEFTHANDnine.png" id="12_urnot"]
-[ext_resource type="Texture2D" uid="uid://dd5pc77s28ob5" path="res://assets/lefthand/LEFTHANDten.png" id="13_4e2rb"]
 [ext_resource type="PackedScene" uid="uid://cuy2k07mfyh73" path="res://scenes/shaders.tscn" id="13_wjob3"]
 [ext_resource type="Texture2D" uid="uid://cnbojgs8qrgr4" path="res://assets/lefthand/lefthandone.png" id="14_6vdpn"]
 [ext_resource type="Texture2D" uid="uid://c0ndpo1nmbuxw" path="res://assets/lefthand/lefthandtwo.png" id="15_jmxl0"]
@@ -80,18 +79,6 @@ point_count = 2
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("16_sgdes")
-}, {
-"duration": 1.0,
-"texture": ExtResource("7_x3ega")
-}, {
-"duration": 1.0,
-"texture": ExtResource("8_dcudo")
-}, {
-"duration": 1.0,
-"texture": ExtResource("9_307no")
-}, {
-"duration": 1.0,
 "texture": ExtResource("10_rr87q")
 }, {
 "duration": 1.0,
@@ -99,9 +86,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("12_urnot")
-}, {
-"duration": 1.0,
-"texture": ExtResource("13_4e2rb")
 }],
 "loop": 1,
 "name": &"idle",
@@ -113,12 +97,36 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("15_jmxl0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_sgdes")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_x3ega")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_dcudo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_307no")
 }],
 "loop": 0,
 "name": &"intro",
 "speed": 4.0
 }, {
 "frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_307no")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_dcudo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_x3ega")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_sgdes")
+}, {
 "duration": 1.0,
 "texture": ExtResource("15_jmxl0")
 }, {
@@ -276,7 +284,7 @@ hue_variation_curve = SubResource("Curve_sp04v")
 visible = false
 position = Vector2(578, 327)
 sprite_frames = SubResource("SpriteFrames_13qdw")
-animation = &"intro"
+animation = &"idle"
 script = ExtResource("25_dcudo")
 
 [node name="correctext" type="Label" parent="lefthand" unique_id=1631448157]

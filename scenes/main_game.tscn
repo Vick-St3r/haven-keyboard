@@ -138,6 +138,10 @@ animations = [{
 "speed": 12.0
 }]
 
+[sub_resource type="LabelSettings" id="LabelSettings_dcudo"]
+line_spacing = -1.0
+font_color = Color(0, 0, 0, 1)
+
 [node name="main game" type="Node" unique_id=224379156]
 script = ExtResource("1_s3esy")
 
@@ -287,18 +291,20 @@ hue_variation_curve = SubResource("Curve_sp04v")
 visible = false
 position = Vector2(578, 327)
 sprite_frames = SubResource("SpriteFrames_13qdw")
-animation = &"outro"
+animation = &"idle"
+frame = 2
 script = ExtResource("25_dcudo")
 
 [node name="correctext" type="Label" parent="lefthand" unique_id=1631448157]
-offset_left = -367.0
-offset_top = 127.0
-offset_right = -62.12143
-offset_bottom = 150.0
-rotation = 0.06981317
+offset_left = -383.99997
+offset_top = 129.0
+offset_right = -78.1214
+offset_bottom = 263.0
+rotation = 0.061086524
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("2_72e8q")
-text = "Aaaaa"
+text = "Photosynthesis is a system of biological processes by which photopigment-bearing autotrophic organisms, such as most plants, algae and cyanobacteria, convert light energy—typically from sunlight—into the chemical energy necessary to fuel their metabolism. "
+label_settings = SubResource("LabelSettings_dcudo")
 autowrap_mode = 3
 
 [node name="Camera2D" parent="." unique_id=306515462 instance=ExtResource("12_o6v7o")]

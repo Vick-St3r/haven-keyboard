@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ccch1ewx106c5"]
 
 [ext_resource type="Texture2D" uid="uid://qi5t6c21c2sr" path="res://assets/maingame/betterfloor.png" id="1_brvfg"]
+[ext_resource type="Script" uid="uid://dpyf6bcpf1wj7" path="res://scripts/typetutorial.gd" id="1_o4pta"]
 [ext_resource type="Texture2D" uid="uid://kpj48414w7s0" path="res://assets/maingame/topofdesk.png" id="2_50n7v"]
 [ext_resource type="Texture2D" uid="uid://71xhl7ul8is4" path="res://assets/righthand/handframe1.png" id="3_fmthw"]
 [ext_resource type="Texture2D" uid="uid://drubkmm0fqx7o" path="res://assets/righthand/handframe2.png" id="4_7ehp3"]
@@ -55,6 +56,7 @@ color = Color(0, 0, 0, 0)
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lon8l"]
 
 [node name="typetutorial" type="Node" unique_id=651487674]
+script = ExtResource("1_o4pta")
 
 [node name="bg" type="TextureRect" parent="." unique_id=922789369]
 offset_left = 2.0

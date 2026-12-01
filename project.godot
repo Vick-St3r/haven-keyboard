@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 Signalsender="*uid://bgq3rns1c72e2"
 Global="*uid://bm87da02o7t64"
+TransitionManager="*uid://d30s2dtuwf6iu"
 
 [display]
 

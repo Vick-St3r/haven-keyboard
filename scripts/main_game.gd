@@ -118,7 +118,7 @@ func startTimer():
 func _process(delta: float) -> void:
 	#time + wpm calculations
 	sec += delta
-	timeLeft -= delta * 50
+	timeLeft -= delta
 	timertext.text = str(int(timeLeft))
 	minutes = sec/60
 	wpm = (total_characters_typed/5)/(minutes +0.000001)

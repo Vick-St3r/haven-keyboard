@@ -141,6 +141,12 @@ class WordsHighlighter extends SyntaxHighlighter:
 				color_map[word_start_indices[i]] = { "color": Color.RED }
 		
 		return color_map
+		
+class HardcoreHighlighter extends SyntaxHighlighter:
+	func _get_line_syntax_highlighting(line: int) -> Dictionary:
+		var color_map = {}
+		color_map[0] = { "color": Color.BLACK }
+		return color_map
 
 func get_word_start_indices(text):
 	var indices = []
@@ -151,13 +157,17 @@ func get_word_start_indices(text):
 
 func update_highlights():
 	if main_game.badSentenceDone:
-		cheatsheet.visible = true
-		print("cheatsheet is visible")
-		correcttext.text = main_game.targetText
-		cheatsheet.play("intro")
-		await cheatsheet.animation_finished
-		cheatsheet.play("idle")
-		syntax_highlighter = WordsHighlighter.new()
+		# different behaviour depending on whether game is in hardcore mode
+		if get_parent().name != "hardcore game":
+			cheatsheet.visible = true
+			print("cheatsheet is visible")
+			correcttext.text = main_game.targetText
+			cheatsheet.play("intro")
+			await cheatsheet.animation_finished
+			cheatsheet.play("idle")
+			syntax_highlighter = WordsHighlighter.new()
+		else:
+			syntax_highlighter = HardcoreHighlighter.new()
 	else:
 		syntax_highlighter = SpellingHighlighter.new()
 
@@ -208,6 +218,6 @@ func _gui_input(event: InputEvent) -> void:
 				accept_event()
 	else:
 		if event is InputEventKey:
-			if event.keycode == KEY_TAB:
+			if event.keycode == KEY_TAB && get_parent().name != "hardcore game":
 				move_caret_to_error()
 				accept_event();

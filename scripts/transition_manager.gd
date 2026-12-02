@@ -1,7 +1,5 @@
 extends CanvasLayer
 
-@onready var color_rect: ColorRect = $ColorRect
-
 var transition_time: float = 0.5
 var _in_transition: bool = false
 
@@ -48,14 +46,7 @@ func create_transition(custom_transition_time: float = transition_time, custom_i
 	_in_transition = false
 
 func _process(delta: float) -> void:
-	if !_in_transition:
-		return
-
-	var shader := color_rect.material as ShaderMaterial
-
+	if !_in_transition: return
+	var shader: ShaderMaterial = %ColorRect.material as ShaderMaterial
 	if shader:
 		shader.set_shader_parameter("animation_progress", _progress)
-		
-func _ready() -> void:
-	print(get_children())
-	print(color_rect)

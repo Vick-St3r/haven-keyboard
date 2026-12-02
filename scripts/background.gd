@@ -25,6 +25,7 @@ func _process(delta: float) -> void:
 # showing / hiding menus
 @onready var config_menu: Node2D = $ConfigMenu
 @onready var credits_menu: Node2D = $CreditsMenu
+@onready var play_menu: Node2D = $PlayMenu
 @onready var play_button: Node2D = $button
 @onready var config_button: Node2D = $config
 @onready var credits_button: Node2D = $credits

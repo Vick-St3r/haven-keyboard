@@ -11,6 +11,7 @@
 [ext_resource type="AudioStream" uid="uid://bwmeklxqgmwf" path="res://assets/audio/idk.wav" id="9_6vm3t"]
 [ext_resource type="PackedScene" uid="uid://dojjmw1fhwqhq" path="res://scenes/config_menu.tscn" id="10_8efq7"]
 [ext_resource type="PackedScene" uid="uid://rvmvgdaq26wa" path="res://scenes/credits_menu.tscn" id="11_da6cc"]
+[ext_resource type="PackedScene" uid="uid://bekfnpv3hhlu1" path="res://scenes/play_menu.tscn" id="12_b6e46"]
 
 [node name="background" type="Node" unique_id=1953703789]
 script = ExtResource("1_l5f8m")
@@ -56,3 +57,6 @@ position = Vector2(48, -614.38)
 
 [node name="CreditsMenu" parent="." unique_id=190640002 instance=ExtResource("11_da6cc")]
 position = Vector2(45, -617)
+
+[node name="PlayMenu" parent="." unique_id=177572473 instance=ExtResource("12_b6e46")]
+position = Vector2(47, -614)

@@ -26,4 +26,5 @@ func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) 
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			button.animation = "click"
 			#get_tree().change_scene_to_file("")
-			main_menu.show_credits_menu()
+			if !main_menu.is_menu_active:
+				main_menu.show_menu(main_menu.credits_menu)

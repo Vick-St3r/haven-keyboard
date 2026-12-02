@@ -28,14 +28,16 @@ func _process(delta: float) -> void:
 
 const hidden_pos = Vector2(0, -600)
 var menu_tween
-var is_menu_active = false
+var active_menu = null
 
 func show_menu(menu):
-	menu_tween = create_tween()
-	menu_tween.set_trans(Tween.TRANS_ELASTIC)
-	menu_tween.set_ease(Tween.EASE_OUT)
-	menu_tween.tween_property(menu, "position", Vector2(0,0), 1.2)
-	is_menu_active = true
+	# only allow one menu on screen at a time
+	if !active_menu:
+		menu_tween = create_tween()
+		menu_tween.set_trans(Tween.TRANS_ELASTIC)
+		menu_tween.set_ease(Tween.EASE_OUT)
+		menu_tween.tween_property(menu, "position", Vector2(0,0), 1.2)
+		active_menu = menu
 	
 func hide_menus():
 	# cancel existing tweens
@@ -43,10 +45,9 @@ func hide_menus():
 		menu_tween.kill()
 	menu_tween = create_tween()
 	menu_tween.set_ease(Tween.EASE_OUT)
-	menu_tween.tween_property(config_menu, "position", hidden_pos, 0.3)
-	menu_tween.tween_property(credits_menu, "position", hidden_pos, 0.3)
+	menu_tween.tween_property(active_menu, "position", hidden_pos, 0.3)
 	menu_tween.tween_callback(on_tween_finished)
 
 func on_tween_finished():
 	print("A")
-	is_menu_active = false
+	active_menu = null

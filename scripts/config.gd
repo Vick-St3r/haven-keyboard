@@ -5,6 +5,7 @@ extends Node2D
 #sprite animation
 @onready var button = $configbutton
 @onready var main_menu: Node = $".."
+var clickable = true
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -14,7 +15,8 @@ func _ready() -> void:
 
 func _on_mouse_entered() -> void:
 	#change animation to hover button
-	button.animation = "hover"
+	if clickable:
+		button.animation = "hover"
 
 func _on_mouse_exited() -> void:
 	#changes it back to the default button
@@ -23,7 +25,7 @@ func _on_mouse_exited() -> void:
 func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	#changes scene when button is clicked
 	if event is InputEventMouseButton and event.pressed:
-		if event.button_index == MOUSE_BUTTON_LEFT:
+		if event.button_index == MOUSE_BUTTON_LEFT && clickable:
 			button.animation = "click"
 			#get_tree().change_scene_to_file("")
 			main_menu.show_menu(main_menu.config_menu)

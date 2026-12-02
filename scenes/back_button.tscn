@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://br37ut64hop1b"]
+
+[ext_resource type="Script" uid="uid://b0yuqip81128s" path="res://scripts/credits.gd" id="1_nxgoe"]
+[ext_resource type="Texture2D" uid="uid://ne3px6ym1sy2" path="res://assets/menu/creditsdarkest.png" id="2_yowce"]
+[ext_resource type="Texture2D" uid="uid://c8ibdl30gt8c8" path="res://assets/menu/creditswhite.png" id="3_u5bdj"]
+[ext_resource type="Texture2D" uid="uid://0f7npt03ucus" path="res://assets/menu/creditsdark.png" id="4_v7nbw"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_yowce")
+}],
+"loop": 1,
+"name": &"click",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_u5bdj")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_v7nbw")
+}],
+"loop": 1,
+"name": &"hover",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(253, 108)
+
+[node name="BackButton" type="Node2D" unique_id=1512548819]
+script = ExtResource("1_nxgoe")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=8339230]
+sprite_frames = SubResource("SpriteFrames_xrivr")
+animation = &"click"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2035742027]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1248041259]
+position = Vector2(-418.5, 177)
+shape = SubResource("RectangleShape2D_xrivr")
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]

@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://gumgjbv6ikxh" path="res://scenes/buttonconfig.tscn" id="7_1tmhi"]
 [ext_resource type="PackedScene" uid="uid://cjy6bekpqojnp" path="res://scenes/credits.tscn" id="8_l5f8m"]
 [ext_resource type="AudioStream" uid="uid://bwmeklxqgmwf" path="res://assets/audio/idk.wav" id="9_6vm3t"]
+[ext_resource type="PackedScene" uid="uid://dojjmw1fhwqhq" path="res://scenes/config_menu.tscn" id="10_8efq7"]
 
 [node name="background" type="Node" unique_id=1953703789]
 script = ExtResource("1_l5f8m")
@@ -47,3 +48,6 @@ texture = ExtResource("5_wax1t")
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1974573632]
 stream = ExtResource("9_6vm3t")
 autoplay = true
+
+[node name="ConfigMenu" parent="." unique_id=765024559 instance=ExtResource("10_8efq7")]
+position = Vector2(48, -614.38)

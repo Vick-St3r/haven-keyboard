@@ -23,24 +23,24 @@ func _ready() -> void:
 	tween.set_trans(Tween.TRANS_ELASTIC)
 	tween.set_ease(Tween.EASE_OUT)
 	tween.tween_property(reportcardpop, "position", Vector2(0,0), 1.2)
-	
+
 	# Grab the data straight from your Singleton autoload
 	grade = Signalsender.final_grade
 	wpm = Signalsender.final_wpm
 	sec = Signalsender.final_sec
 	accuracy = Signalsender.final_accuracy
 	score = Signalsender.final_score
-	
+
 	print("Grade: ", grade)
 	print("WPM: ", wpm)
 	print("Time: ", sec)
 	print("Accuracy: ", accuracy)
 	print("Score: ", score)
-	
+
 	gradetext.text = str(grade)
 	wpmtext.text = str(int(wpm))
 	timetext.text = str(int(sec))
-	
+
 	if wpm >= 80:
 		wpmchar.text = "E"
 		wpmfeed.text = "Your knowledge is evident and your speed is clear."
@@ -70,3 +70,14 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+
+# for testing only, replace these with actual buttons later
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey:
+		print("A")
+		if event.keycode == KEY_TAB:
+			# restart
+			get_tree().change_scene_to_file("res://scenes/main_game.tscn")
+		if event.keycode == KEY_SPACE:
+			# return to main menu
+			get_tree().change_scene_to_file("res://scenes/background.tscn")

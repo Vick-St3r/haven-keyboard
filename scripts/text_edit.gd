@@ -4,6 +4,7 @@ extends TextEdit
 @onready var particles: CPUParticles2D = $CPUParticles2D
 @onready var cheatsheet = $"../lefthand"
 @onready var correcttext = $"../lefthand/correctext"
+@onready var righthand = $"../hand"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -22,6 +23,12 @@ var wrong_chars_typed = 0
 var accuracy : float = 0.0
 
 func _on_text_changed() -> void:
+	var tween = create_tween()
+	tween.set_trans(Tween.TRANS_BACK)
+	tween.set_ease(Tween.EASE_OUT)
+	### might need to test other vector2 
+	tween.tween_property(righthand, "position", Vector2(979, 488), 0.1)
+	tween.tween_property(righthand, "position", Vector2(979, 458), 0.1)
 	if !main_game.badSentenceDone:
 		process_input_A()
 		accuracy = float(total_chars_typed - wrong_chars_typed) / total_chars_typed * 100

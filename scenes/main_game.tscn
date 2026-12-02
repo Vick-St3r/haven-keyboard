@@ -315,6 +315,7 @@ anchor_mode = 0
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=845096960]
 stream = ExtResource("27_x3ega")
 autoplay = true
+bus = &"Music"
 
 [connection signal="text_changed" from="TextEdit" to="." method="_on_text_edit_text_changed"]
 [connection signal="frame_changed" from="lefthand" to="lefthand" method="_on_frame_changed"]

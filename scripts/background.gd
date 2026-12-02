@@ -46,8 +46,7 @@ func hide_menus():
 	menu_tween = create_tween()
 	menu_tween.set_ease(Tween.EASE_OUT)
 	menu_tween.tween_property(active_menu, "position", hidden_pos, 0.3)
-	menu_tween.tween_callback(on_tween_finished)
+	menu_tween.tween_callback(on_menu_hide_finished)
 
-func on_tween_finished():
-	print("A")
+func on_menu_hide_finished():
 	active_menu = null

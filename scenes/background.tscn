@@ -49,6 +49,7 @@ texture = ExtResource("5_wax1t")
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1974573632]
 stream = ExtResource("9_6vm3t")
 autoplay = true
+bus = &"Music"
 
 [node name="ConfigMenu" parent="." unique_id=765024559 instance=ExtResource("10_8efq7")]
 position = Vector2(48, -614.38)

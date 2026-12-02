@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" uid="uid://iu5u2a4weyc8" path="res://scripts/back_button.gd" id="2_j40si"]
 [ext_resource type="PackedScene" uid="uid://br37ut64hop1b" path="res://scenes/back_button.tscn" id="2_w3g5u"]
+[ext_resource type="Script" uid="uid://cjnp7eljdoq1v" path="res://scripts/music_volume_slider.gd" id="3_j40si"]
 
 [node name="ConfigMenu" type="Node2D" unique_id=765024559]
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=1941696513]
-color = Color(0, 0, 0, 1)
 polygon = PackedVector2Array(88, 78, 448, 27, 841, 39, 1047, 153, 1063, 393, 888, 502, 660, 587, 348, 597, 169, 449, 52, 229)
 
 [node name="BackButton" parent="." unique_id=1512548819 instance=ExtResource("2_w3g5u")]
@@ -18,11 +18,31 @@ offset_left = 484.0
 offset_top = 93.0
 offset_right = 662.0
 offset_bottom = 116.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "This is the config menu"
 
+[node name="Label3" type="Label" parent="." unique_id=1358987525]
+offset_left = 510.0
+offset_top = 238.0
+offset_right = 688.0
+offset_bottom = 261.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Music volume"
+
 [node name="Label2" type="Label" parent="." unique_id=1951468372]
-offset_left = 453.0
-offset_top = 378.0
-offset_right = 675.0
-offset_bottom = 401.0
+offset_left = 462.0
+offset_top = 415.0
+offset_right = 684.0
+offset_bottom = 438.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "Pretend this is a back button"
+
+[node name="MusicVolumeSlider" type="HSlider" parent="." unique_id=1669871987]
+offset_left = 353.0
+offset_top = 277.0
+offset_right = 771.0
+offset_bottom = 293.0
+max_value = 1.0
+step = 0.01
+value = 1.0
+script = ExtResource("3_j40si")

@@ -7,6 +7,7 @@ extends TextEdit
 @onready var righthand = $"../hand"
 @onready var error_counter: Label = $"../ErrorCounter"
 @onready var speed_particles: CPUParticles2D = $"../SpeedParticles"
+@onready var screen_flash: AnimationPlayer = $"../Shaders/ScreenFlash"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -21,13 +22,15 @@ var prev_text = ""
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	# speed particle effect
 	sec += delta
 	if (sec >= particle_update_interval):	
 		var chars_added = max(0, actual_text.length() - prev_text.length())
 		var particle_speed = min(float(chars_added) / 3, 4)
+		var opacity = min(1, float(chars_added) / 3)
 		var tween = create_tween()
 		tween.tween_property(speed_particles, "speed_scale", particle_speed, 0.5)
-		tween.tween_property(speed_particles, "self_modulate:a", min(1, chars_added), 0.2)
+		tween.tween_property(speed_particles, "self_modulate:a", opacity, 0.2)
 		
 		sec = 0
 		prev_text = actual_text
@@ -75,6 +78,11 @@ func process_input_A():
 			# expected character is not a space
 			# OR expected character is a space, player has typed everything before correctly, and player types a space
 			if main_game.targetText[new_actual_text.length()-1] != ' ' || (actual_text == main_game.targetText.substr(0, new_actual_text.length()-1) && new_actual_text[new_actual_text.length()-1] == ' '):
+				# play screen flash on word completion
+				if (actual_text == main_game.targetText.substr(0, new_actual_text.length()-1) && new_actual_text[new_actual_text.length()-1] == ' '):
+					screen_flash.stop()
+					screen_flash.play("flash")
+					camera.screen_shake(10, 0.1)
 				actual_text += diff	
 			else:
 				wrong_chars_typed += diff.length()

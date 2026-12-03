@@ -2,6 +2,7 @@
 
 [ext_resource type="Shader" uid="uid://dny03voxsbg5n" path="res://shaders/shockwave.gdshader" id="1_crhbq"]
 [ext_resource type="Shader" uid="uid://ohbj2toix3jq" path="res://shaders/zoom_blur.gdshader" id="2_2cr2v"]
+[ext_resource type="Shader" uid="uid://bow3vcixmiigv" path="res://shaders/flash.gdshader" id="3_2cr2v"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_wjob3"]
 shader = ExtResource("1_crhbq")
@@ -15,6 +16,22 @@ shader = ExtResource("2_2cr2v")
 shader_parameter/center = Vector2(0.5, 0.5)
 shader_parameter/strength = 0.0
 shader_parameter/samples = 10
+
+[sub_resource type="Gradient" id="Gradient_2cr2v"]
+offsets = PackedFloat32Array(0, 0.17567568, 0.4054054, 0.5810811, 0.7567568, 1)
+colors = PackedColorArray(1, 0, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_uvo62"]
+gradient = SubResource("Gradient_2cr2v")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_02eah"]
+shader = ExtResource("3_2cr2v")
+shader_parameter/gradient = SubResource("GradientTexture1D_uvo62")
+shader_parameter/center = Vector2(0.5, 0.5)
+shader_parameter/radius = 0.3
+shader_parameter/softness = 1.0
+shader_parameter/strength = 1.0
+shader_parameter/rotation = 0.0
 
 [sub_resource type="Animation" id="Animation_8xp80"]
 length = 0.001
@@ -149,6 +166,91 @@ _data = {
 &"shockwave": SubResource("Animation_sp04v")
 }
 
+[sub_resource type="Animation" id="Animation_2cr2v"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer3/ColorRect:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer3/ColorRect:material:shader_parameter/strength")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasLayer3/ColorRect:material:shader_parameter/rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_uvo62"]
+resource_name = "flash"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer3/ColorRect:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer3/ColorRect:material:shader_parameter/strength")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [5.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasLayer3/ColorRect:material:shader_parameter/rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -6.283]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_v3l8v"]
+_data = {
+&"RESET": SubResource("Animation_2cr2v"),
+&"flash": SubResource("Animation_uvo62")
+}
+
 [node name="Shaders" type="Node" unique_id=1499657877]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=109972002]
@@ -177,5 +279,20 @@ grow_vertical = 2
 mouse_filter = 2
 metadata/_edit_use_anchors_ = true
 
+[node name="CanvasLayer3" type="CanvasLayer" parent="." unique_id=1594663133]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer3" unique_id=550388067]
+visible = false
+material = SubResource("ShaderMaterial_02eah")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1323334572]
 libraries/ = SubResource("AnimationLibrary_ihbck")
+
+[node name="ScreenFlash" type="AnimationPlayer" parent="." unique_id=2043209878]
+libraries/ = SubResource("AnimationLibrary_v3l8v")

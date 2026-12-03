@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://71xhl7ul8is4" path="res://assets/righthand/handframe1.png" id="5_wi4c7"]
 [ext_resource type="Texture2D" uid="uid://drubkmm0fqx7o" path="res://assets/righthand/handframe2.png" id="6_70vka"]
 [ext_resource type="Texture2D" uid="uid://cveluhx3ch4iu" path="res://assets/righthand/handframe3.png" id="7_2l77h"]
+[ext_resource type="PackedScene" uid="uid://lp0cc4hjp8xg" path="res://scenes/speed_particles.tscn" id="7_dcudo"]
 [ext_resource type="Texture2D" uid="uid://bk6ard5xlkxcb" path="res://assets/maingame/gradeuifixed.png" id="7_vnsdt"]
 [ext_resource type="Texture2D" uid="uid://brus74x6kvwid" path="res://assets/lefthand/lefthandfour.png" id="7_x3ega"]
 [ext_resource type="Texture2D" uid="uid://baqgtxa0ase7l" path="res://assets/maingame/wpmmm.png" id="8_5cypo"]
@@ -164,6 +165,9 @@ animation = &"hand"
 autoplay = "hand"
 frame = 2
 frame_progress = 0.84375477
+
+[node name="SpeedParticles" parent="." unique_id=1452870 instance=ExtResource("7_dcudo")]
+position = Vector2(579, 354)
 
 [node name="grade" type="TextureRect" parent="." unique_id=618326113]
 offset_right = 1152.0

@@ -6,6 +6,7 @@ extends TextEdit
 @onready var correcttext = $"../lefthand/correctext"
 @onready var righthand = $"../hand"
 @onready var error_counter: Label = $"../ErrorCounter"
+@onready var speed_particles: CPUParticles2D = $"../SpeedParticles"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -14,9 +15,23 @@ func _ready() -> void:
 	selecting_enabled = false
 	grab_focus()
 
+const particle_update_interval = 0.5
+var sec = 0
+var prev_text = ""
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	sec += delta
+	if (sec >= particle_update_interval):	
+		var chars_added = max(0, actual_text.length() - prev_text.length())
+		var particle_speed = min(float(chars_added) / 3, 4)
+		var tween = create_tween()
+		tween.tween_property(speed_particles, "speed_scale", particle_speed, 0.5)
+		tween.tween_property(speed_particles, "self_modulate:a", min(1, chars_added), 0.2)
+		
+		sec = 0
+		prev_text = actual_text
+	
 	
 var actual_text = ""
 var total_chars_typed = 0

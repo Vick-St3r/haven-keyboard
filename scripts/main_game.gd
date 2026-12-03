@@ -163,11 +163,12 @@ func setTargetText(newText):
 	textedit.update_highlights()
 
 func goToNextSentence():
+	# make sure this line is executed first
+	badSentenceDone = false
 	cheatsheet.play("outro")
 	await cheatsheet.animation_finished
 	cheatsheet.visible = false
 	curSentence += 1;
-	badSentenceDone = false
 	# win condition
 	# end game once the player finishes the last sentence
 	if curSentence >= originalSentences.size():

@@ -86,11 +86,8 @@ func process_input_A():
 					
 					# check that the added word wasn't typed previously
 					if was_new_word_added():
-						screen_flash.stop()
-						screen_flash.play("flash")
-						camera.screen_shake(10, 0.1)
 						combo += 1
-						print(combo)
+						play_screen_flash()
 					
 			else:
 				wrong_chars_typed += diff.length()
@@ -157,16 +154,31 @@ func was_new_word_added():
 		return true
 	else:
 		return false
+
+func play_screen_flash():
+	print(combo)
+	# set intensity depending on combo
+	var intensity = min(combo, 7);
 	
+	#set screen flash intensity
+	var anim: Animation = screen_flash.get_animation("flash")
+	var track_index: int = anim.find_track("CanvasLayer3/ColorRect:material:shader_parameter/strength", Animation.TYPE_VALUE)
+	if track_index != -1:
+		anim.track_set_key_value(track_index, 0, intensity * 0.7)
+	
+	screen_flash.stop()
+	screen_flash.play("flash")
+	camera.screen_shake(2 + intensity, 0.1)
 
 func on_round_completion():
 	# update main game data first
 	main_game.on_round_completion()
 	if !main_game.badSentenceDone:
 		selecting_enabled = false
+		best_words_done = 0
+		combo = 0
 	else:
 		selecting_enabled = true
-	print(selecting_enabled)
 
 class SpellingHighlighter extends SyntaxHighlighter:
 	func _get_line_syntax_highlighting(line: int) -> Dictionary:

@@ -5,6 +5,7 @@ extends TextEdit
 @onready var cheatsheet = $"../lefthand"
 @onready var correcttext = $"../lefthand/correctext"
 @onready var righthand = $"../hand"
+@onready var error_counter: Label = $"../ErrorCounter"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -93,8 +94,23 @@ func process_input_B():
 	# check if inputted text equals target text, ignoring any extra spaces
 	var user_text_words = text.split(" ", false)
 	var target_text_words = main_game.targetText.split(" ", false)
+	
+	# update error counter if in hardcore
+	if get_parent().name == "hardcore game":
+		update_error_counter()
+		
 	if user_text_words == target_text_words:
 		on_round_completion()
+
+func update_error_counter():
+	var num_errors = 0
+	var user_text_words = text.split(" ", false)
+	var target_text_words = main_game.targetText.split(" ", false)
+	var word_start_indices = get_word_start_indices(text)
+	for i in user_text_words.size():
+		if i >= target_text_words.size() || user_text_words[i] != target_text_words[i]:
+			num_errors += 1
+	error_counter.text = str(num_errors) + " Errors."
 
 func on_round_completion():
 	# update main game data first
@@ -168,8 +184,11 @@ func update_highlights():
 			syntax_highlighter = WordsHighlighter.new()
 		else:
 			syntax_highlighter = HardcoreHighlighter.new()
+			update_error_counter()
 	else:
 		syntax_highlighter = SpellingHighlighter.new()
+		if get_parent().name == "hardcore game":
+			error_counter.text = ""
 
 func move_caret_to_error():
 	var user_text_words = text.split(" ", false)

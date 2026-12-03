@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://xhewfy6ybf5t" path="res://assets/score/thumbays.png" id="3_68bkv"]
 [ext_resource type="Texture2D" uid="uid://cbkbu7sakkags" path="res://assets/score/normalpaperfixed.png" id="4_68bkv"]
 [ext_resource type="FontFile" uid="uid://lsxuyc7dq7r5" path="res://assets/font/Pangolin-Regular.ttf" id="5_68bkv"]
+[ext_resource type="AudioStream" uid="uid://ud0k26tml8gc" path="res://assets/audio/death_by_smith.wav" id="6_xcjqx"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_xrivr"]
 font = ExtResource("5_68bkv")
@@ -1091,3 +1092,7 @@ autowrap_mode = 3
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("3_68bkv")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1348627177]
+stream = ExtResource("6_xcjqx")
+autoplay = true

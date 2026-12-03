@@ -28,7 +28,7 @@ func _on_text_changed() -> void:
 	tween.set_trans(Tween.TRANS_BACK)
 	tween.set_ease(Tween.EASE_OUT)
 	### might need to test other vector2 
-	tween.tween_property(righthand, "position", Vector2(979, 488), 0.1)
+	tween.tween_property(righthand, "position", Vector2(979, 468), 0.1)
 	tween.tween_property(righthand, "position", Vector2(979, 458), 0.1)
 	if !main_game.badSentenceDone:
 		process_input_A()

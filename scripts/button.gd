@@ -28,5 +28,6 @@ func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) 
 		if event.button_index == MOUSE_BUTTON_LEFT && clickable:
 			button.animation = "click"
 			#TransitionManager.go_to_scene("res://scenes/main_game.tscn")
+			#get_tree().change_scene_to_file("res://scenes/main_game.tscn")
 			main_menu.show_menu(main_menu.play_menu)
 			#print("Area2D clicked!")

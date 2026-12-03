@@ -5,6 +5,8 @@ extends Node
 @onready var gradetext = $reportcard/grade
 @onready var wpmtext = $reportcard/wpm
 @onready var timetext = $reportcard/time
+@onready var scoretext = $reportcard/score
+@onready var accuracytext = $reportcard/accuracy
 var grade: String
 var wpm: float
 var sec: float
@@ -16,6 +18,9 @@ var score: float
 
 @onready var timechar = $reportcard/timedesc/timechar
 @onready var timefeed = $reportcard/timedesc/timefeed
+
+@onready var accchar = $reportcard/accdesc/accchar
+@onready var accfeed = $reportcard/accdesc/accfeed
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -40,6 +45,8 @@ func _ready() -> void:
 	gradetext.text = str(grade)
 	wpmtext.text = str(int(wpm))
 	timetext.text = str(int(sec))
+	scoretext.text = str(int(score))
+	accuracytext.text = str(int(accuracy)) + "%"
 
 	if wpm >= 80:
 		wpmchar.text = "E"
@@ -66,6 +73,19 @@ func _ready() -> void:
 	else:
 		timechar.text = "E"
 		timefeed.text = "Your knowledge is evident and your speed is clear."
+	#--------------
+	if accuracy >= 98:
+		accchar.text = "E"
+		accfeed.text = "Your writing is accurate and clear."
+	elif accuracy >= 96:
+		accchar.text = "G"
+		accfeed.text = "Your writing is clear."
+	elif accuracy >= 94:
+		accchar.text = "S"
+		accfeed.text = "You are encouraged to practice writing."
+	else: 
+		accchar.text = "N"
+		accfeed.text = "Get better hand writing."
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

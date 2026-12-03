@@ -40,6 +40,8 @@ var actual_text = ""
 var total_chars_typed = 0
 var wrong_chars_typed = 0
 var accuracy : float = 0.0
+var best_words_done = 0
+var combo = 0
 
 func _on_text_changed() -> void:
 	var tween = create_tween()
@@ -78,21 +80,28 @@ func process_input_A():
 			# expected character is not a space
 			# OR expected character is a space, player has typed everything before correctly, and player types a space
 			if main_game.targetText[new_actual_text.length()-1] != ' ' || (actual_text == main_game.targetText.substr(0, new_actual_text.length()-1) && new_actual_text[new_actual_text.length()-1] == ' '):
+				actual_text += diff
 				# play screen flash on word completion
-				if (actual_text == main_game.targetText.substr(0, new_actual_text.length()-1) && new_actual_text[new_actual_text.length()-1] == ' '):
-					screen_flash.stop()
-					screen_flash.play("flash")
-					camera.screen_shake(10, 0.1)
-				actual_text += diff	
+				if actual_text == main_game.targetText.substr(0, actual_text.length()) && actual_text[actual_text.length()-1] == ' ':
+					
+					# check that the added word wasn't typed previously
+					if was_new_word_added():
+						screen_flash.stop()
+						screen_flash.play("flash")
+						camera.screen_shake(10, 0.1)
+						combo += 1
+						print(combo)
+					
 			else:
 				wrong_chars_typed += diff.length()
 				camera.screen_shake(5, 0.1)
+				combo = 0
 		
 		# check if added text is wrong
 		if actual_text != main_game.targetText.substr(0, actual_text.length()):
 			wrong_chars_typed += diff.length()
 			camera.screen_shake(5, 0.1)
-			
+			combo = 0
 		
 	else:
 		# character was removed
@@ -134,6 +143,21 @@ func update_error_counter():
 		if i >= target_text_words.size() || user_text_words[i] != target_text_words[i]:
 			num_errors += 1
 	error_counter.text = str(num_errors) + " Errors."
+	
+func was_new_word_added():
+	var words_done = 0
+	var user_text_words = actual_text.split(" ", false)
+	var target_text_words = main_game.targetText.split(" ", false)
+	var word_start_indices = get_word_start_indices(text)
+	for i in user_text_words.size():
+		if user_text_words[i] == target_text_words[i]:
+			words_done += 1
+	if words_done > best_words_done:
+		best_words_done = words_done
+		return true
+	else:
+		return false
+	
 
 func on_round_completion():
 	# update main game data first

@@ -28,6 +28,8 @@
 [ext_resource type="Texture2D" uid="uid://dimdordoobb8y" path="res://assets/lefthand/lefthandthree.png" id="16_sgdes"]
 [ext_resource type="Script" uid="uid://bpdvwaxxws44j" path="res://scripts/lefthand.gd" id="25_dcudo"]
 [ext_resource type="AudioStream" uid="uid://d2ihrt0qctaox" path="res://assets/audio/sinister_smith.ogg" id="27_x3ega"]
+[ext_resource type="PackedScene" uid="uid://c7f86idp0asoc" path="res://scenes/combo_sfx.tscn" id="29_rr87q"]
+[ext_resource type="Script" uid="uid://cycgte3ukv5nh" path="res://scripts/combo_sfx.gd" id="30_dp0eu"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
 animations = [{
@@ -320,6 +322,9 @@ anchor_mode = 0
 stream = ExtResource("27_x3ega")
 autoplay = true
 bus = &"Music"
+
+[node name="ComboSFX" parent="." unique_id=624902809 instance=ExtResource("29_rr87q")]
+script = ExtResource("30_dp0eu")
 
 [connection signal="text_changed" from="TextEdit" to="." method="_on_text_edit_text_changed"]
 [connection signal="frame_changed" from="lefthand" to="lefthand" method="_on_frame_changed"]

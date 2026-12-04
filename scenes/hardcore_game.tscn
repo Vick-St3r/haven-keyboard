@@ -28,6 +28,7 @@
 [ext_resource type="PackedScene" uid="uid://dyhusmoefy2au" path="res://scenes/camerashake.tscn" id="25_xlco6"]
 [ext_resource type="PackedScene" uid="uid://cuy2k07mfyh73" path="res://scenes/shaders.tscn" id="26_nfebd"]
 [ext_resource type="AudioStream" uid="uid://p7jxak7s8rgl" path="res://assets/audio/its_over.ogg" id="27_e64g8"]
+[ext_resource type="PackedScene" uid="uid://c7f86idp0asoc" path="res://scenes/combo_sfx.tscn" id="29_ia3t8"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
 animations = [{
@@ -331,6 +332,8 @@ anchor_mode = 0
 stream = ExtResource("27_e64g8")
 autoplay = true
 bus = &"Music"
+
+[node name="ComboSFX" parent="." unique_id=624902809 instance=ExtResource("29_ia3t8")]
 
 [connection signal="text_changed" from="TextEdit" to="." method="_on_text_edit_text_changed"]
 [connection signal="frame_changed" from="lefthand" to="lefthand" method="_on_frame_changed"]

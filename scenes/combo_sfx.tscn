@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://c7f86idp0asoc"]
+
+[ext_resource type="Script" uid="uid://cycgte3ukv5nh" path="res://scripts/combo_sfx.gd" id="1_xnpnn"]
+[ext_resource type="AudioStream" uid="uid://c6gtd56k6e6l7" path="res://assets/audio/combo/combo1.wav" id="2_05bm4"]
+[ext_resource type="AudioStream" uid="uid://cwpd6mlm3kv63" path="res://assets/audio/combo/combo2.wav" id="3_d1vw3"]
+[ext_resource type="AudioStream" uid="uid://hqdaaljyxrtx" path="res://assets/audio/combo/combo3.wav" id="4_bo6mm"]
+[ext_resource type="AudioStream" uid="uid://dy3wbcjy1dq7" path="res://assets/audio/combo/combo4.wav" id="5_j47yq"]
+[ext_resource type="AudioStream" uid="uid://dqtr13frwvyep" path="res://assets/audio/combo/combo5.wav" id="6_omfvi"]
+[ext_resource type="AudioStream" uid="uid://cr7r5l481sujb" path="res://assets/audio/combo/combo6.wav" id="7_t76rw"]
+[ext_resource type="AudioStream" uid="uid://rlrjgnnm3up2" path="res://assets/audio/combo/combo7.wav" id="8_05bm4"]
+
+[node name="ComboSFX" type="AudioStreamPlayer" unique_id=624902809]
+bus = &"SFX"
+script = ExtResource("1_xnpnn")
+sfx_map = Dictionary[int, AudioStream]({
+1: ExtResource("2_05bm4"),
+2: ExtResource("3_d1vw3"),
+3: ExtResource("4_bo6mm"),
+4: ExtResource("5_j47yq"),
+5: ExtResource("6_omfvi"),
+6: ExtResource("7_t76rw"),
+7: ExtResource("8_05bm4")
+})

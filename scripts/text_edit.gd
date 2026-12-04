@@ -8,6 +8,8 @@ extends TextEdit
 @onready var error_counter: Label = $"../ErrorCounter"
 @onready var speed_particles: CPUParticles2D = $"../SpeedParticles"
 @onready var screen_flash: AnimationPlayer = $"../Shaders/ScreenFlash"
+@onready var combo_sfx: AudioStreamPlayer = $"../ComboSFX"
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -87,7 +89,7 @@ func process_input_A():
 					# check that the added word wasn't typed previously
 					if was_new_word_added():
 						combo += 1
-						play_screen_flash()
+						play_combo_effects()
 					
 			else:
 				wrong_chars_typed += diff.length()
@@ -155,16 +157,21 @@ func was_new_word_added():
 	else:
 		return false
 
-func play_screen_flash():
+func play_combo_effects():
 	print(combo)
 	# set intensity depending on combo
 	var intensity = min(combo, 7);
 	
-	#set screen flash intensity
+	# set screen flash intensity
 	var anim: Animation = screen_flash.get_animation("flash")
 	var track_index: int = anim.find_track("CanvasLayer3/ColorRect:material:shader_parameter/strength", Animation.TYPE_VALUE)
 	if track_index != -1:
 		anim.track_set_key_value(track_index, 0, intensity * 0.7)
+	
+	# play combo sfx
+	if combo_sfx.sfx_map.has(int(intensity)):
+		combo_sfx.stream = combo_sfx.sfx_map[intensity]
+		combo_sfx.play()
 	
 	screen_flash.stop()
 	screen_flash.play("flash")

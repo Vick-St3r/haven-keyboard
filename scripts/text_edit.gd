@@ -169,7 +169,7 @@ func play_combo_effects():
 		anim.track_set_key_value(track_index, 0, intensity * 0.7)
 	
 	# play combo sfx
-	if combo_sfx.sfx_map.has(int(intensity)):
+	if combo_sfx.sfx_map.has(intensity):
 		combo_sfx.stream = combo_sfx.sfx_map[intensity]
 		combo_sfx.play()
 	

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://iu5u2a4weyc8" path="res://scripts/back_button.gd" id="2_j40si"]
 [ext_resource type="PackedScene" uid="uid://br37ut64hop1b" path="res://scenes/back_button.tscn" id="2_w3g5u"]
 [ext_resource type="Script" uid="uid://cjnp7eljdoq1v" path="res://scripts/music_volume_slider.gd" id="3_j40si"]
+[ext_resource type="Script" uid="uid://4itu87tdjn52" path="res://scripts/sfx_volume_slider.gd" id="4_obmnh"]
 
 [node name="ConfigMenu" type="Node2D" unique_id=765024559]
 
@@ -37,6 +38,14 @@ offset_bottom = 438.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "Pretend this is a back button"
 
+[node name="Label4" type="Label" parent="." unique_id=1849467224]
+offset_left = 508.0
+offset_top = 322.0
+offset_right = 686.0
+offset_bottom = 345.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "SFX volume"
+
 [node name="MusicVolumeSlider" type="HSlider" parent="." unique_id=1669871987]
 offset_left = 353.0
 offset_top = 277.0
@@ -46,3 +55,13 @@ max_value = 1.0
 step = 0.01
 value = 1.0
 script = ExtResource("3_j40si")
+
+[node name="SFXVolumeSlider" type="HSlider" parent="." unique_id=110854473]
+offset_left = 355.0
+offset_top = 360.0
+offset_right = 773.0
+offset_bottom = 376.0
+max_value = 1.0
+step = 0.01
+value = 1.0
+script = ExtResource("4_obmnh")

@@ -166,7 +166,7 @@ func play_combo_effects():
 	var anim: Animation = screen_flash.get_animation("flash")
 	var track_index: int = anim.find_track("CanvasLayer3/ColorRect:material:shader_parameter/strength", Animation.TYPE_VALUE)
 	if track_index != -1:
-		anim.track_set_key_value(track_index, 0, intensity * 0.7)
+		anim.track_set_key_value(track_index, 0, intensity * 0.3)
 	
 	# play combo sfx
 	if combo_sfx.sfx_map.has(intensity):
@@ -175,7 +175,7 @@ func play_combo_effects():
 	
 	screen_flash.stop()
 	screen_flash.play("flash")
-	camera.screen_shake(2 + intensity, 0.1)
+	camera.screen_shake(2 + intensity * 0.7, 0.1)
 
 func on_round_completion():
 	# update main game data first

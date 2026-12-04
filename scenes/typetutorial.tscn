@@ -175,3 +175,5 @@ position = Vector2(578, 327)
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1751753897]
 stream = ExtResource("16_h1en3")
 autoplay = true
+
+[connection signal="text_changed" from="TextEdit" to="." method="_on_text_edit_text_changed"]

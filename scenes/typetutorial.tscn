@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://wk6n20yv77cp" path="res://scripts/text_edit.gd" id="12_7ehp3"]
 [ext_resource type="Texture2D" uid="uid://b8qgyay5rndat" path="res://assets/maingame/stopwatch.png" id="12_52ht3"]
 [ext_resource type="PackedScene" uid="uid://dyhusmoefy2au" path="res://scenes/camerashake.tscn" id="13_52ht3"]
+[ext_resource type="AudioStream" uid="uid://bcqhgtsi7yhcl" path="res://assets/audio/soundtrack.wav" id="16_h1en3"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ihod2"]
 animations = [{
@@ -170,3 +171,7 @@ script = ExtResource("12_7ehp3")
 
 [node name="Camera2D" parent="." unique_id=306515462 instance=ExtResource("13_52ht3")]
 position = Vector2(578, 327)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1751753897]
+stream = ExtResource("16_h1en3")
+autoplay = true

@@ -163,19 +163,20 @@ func play_combo_effects():
 	var intensity = min(combo, 7);
 	
 	# set screen flash intensity
-	var anim: Animation = screen_flash.get_animation("flash")
-	var track_index: int = anim.find_track("CanvasLayer3/ColorRect:material:shader_parameter/strength", Animation.TYPE_VALUE)
-	if track_index != -1:
-		anim.track_set_key_value(track_index, 0, intensity * 0.3)
+	if Global.tutorial == false:
+		var anim: Animation = screen_flash.get_animation("flash")
+		var track_index: int = anim.find_track("CanvasLayer3/ColorRect:material:shader_parameter/strength", Animation.TYPE_VALUE)
+		if track_index != -1:
+			anim.track_set_key_value(track_index, 0, intensity * 0.3)
 	
 	# play combo sfx
-	if combo_sfx.sfx_map.has(intensity):
-		combo_sfx.stream = combo_sfx.sfx_map[intensity]
-		combo_sfx.play()
+		if combo_sfx.sfx_map.has(intensity):
+			combo_sfx.stream = combo_sfx.sfx_map[intensity]
+			combo_sfx.play()
 	
-	screen_flash.stop()
-	screen_flash.play("flash")
-	camera.screen_shake(2 + intensity * 0.7, 0.1)
+		screen_flash.stop()
+		screen_flash.play("flash")
+		camera.screen_shake(2 + intensity * 0.7, 0.1)
 
 func on_round_completion():
 	# update main game data first

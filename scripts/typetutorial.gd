@@ -1,6 +1,8 @@
 ### need to add signal sending stuff
 extends Node
 
+signal first(targetText: String)
+
 @onready var textedit = $TextEdit
 var targetText = "";
 @onready var targetTextDisplay = $texttype
@@ -30,21 +32,15 @@ var score: float = 0.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Global.tutorial = true
 	originalText = clean_string(originalText)
-	originalSentences = originalText.split(".", false)
-	scrambledSentences = originalSentences.duplicate()
-	for i in scrambledSentences.size():
-		scrambledSentences[i] = scrambleText(scrambledSentences[i])
-	targetText = scrambledSentences[curSentence] + "."
-	#targetTextDisplay.add_text(targetText)
-	
-	# initialize text preview
+	targetText = scrambleText(originalText)
 	textedit.set_text(targetText)
 	
-	textedit.position.x = targetTextDisplay.position.x;
-	textedit.position.y = targetTextDisplay.position.y;
-	textedit.size.x = targetTextDisplay.size.x;
-	textedit.size.y = targetTextDisplay.size.y;
+	textedit.position.x = targetTextDisplay.position.x
+	textedit.position.y = targetTextDisplay.position.y
+	textedit.size.x = targetTextDisplay.size.x
+	textedit.size.y = targetTextDisplay.size.y
 
 func clean_string(text):
 	# remove any extra spaces around the string
@@ -72,6 +68,11 @@ func swapAtIndex(arr, index):
 	arr[index+1] = arr[index]
 	arr[index] = temp
 	return arr;
+
+func on_round_completion():
+	print("1st tut done")
+	Signalsender.badtext = targetText
+	TransitionManager.go_to_scene("res://scenes/background.tscn")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

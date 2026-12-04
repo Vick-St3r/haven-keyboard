@@ -53,10 +53,10 @@ autoplay = true
 bus = &"Music"
 
 [node name="ConfigMenu" parent="." unique_id=765024559 instance=ExtResource("10_8efq7")]
-position = Vector2(48, -614.38)
+position = Vector2(48, -684.38)
 
 [node name="CreditsMenu" parent="." unique_id=190640002 instance=ExtResource("11_da6cc")]
-position = Vector2(45, -617)
+position = Vector2(45, -687)
 
 [node name="PlayMenu" parent="." unique_id=177572473 instance=ExtResource("12_b6e46")]
-position = Vector2(47, -614)
+position = Vector2(47, -684)

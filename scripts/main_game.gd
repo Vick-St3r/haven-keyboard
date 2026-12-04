@@ -9,6 +9,7 @@ var targetText = "";
 @onready var animation_player: AnimationPlayer = $Shaders/AnimationPlayer
 @onready var camera: Camera2D = $Camera2D
 @onready var cheatsheet = $lefthand
+@onready var next_round_sfx: AudioStreamPlayer = $NextRoundSFX
 
 const textFilesResourcePath = "res://texts/"
 const textFilesUserPath = "user://texts/"
@@ -182,6 +183,7 @@ func goToNextSentence():
 		update_progress_label()
 	
 	if Global.visualeffects:
+		next_round_sfx.play()
 		camera.screen_shake(20, 0.2)
 		animation_player.play("shockwave")
 		animation_player.queue("RESET")

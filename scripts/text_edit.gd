@@ -58,7 +58,7 @@ func _on_text_changed() -> void:
 		accuracy = float(total_chars_typed - wrong_chars_typed) / total_chars_typed * 100
 	else:
 		process_input_B()
-		if !Global.tutorial:
+		if !Global.tutorial && particles != null:
 			particles.global_position = get_caret_draw_pos() + global_position
 			particles.global_position.y -= 15
 			particles.restart()

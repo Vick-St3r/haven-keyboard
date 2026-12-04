@@ -71,6 +71,7 @@ func _process(delta: float) -> void:
 func on_round_completion():
 	print("2nd tut done")
 	Global.tutorial_done = true
+	Global.tutorial = false
 	TransitionManager.go_to_scene("res://scenes/background.tscn")
 
 func _on_text_edit_text_changed() -> void:

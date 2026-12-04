@@ -1,28 +1,16 @@
 [gd_scene format=3 uid="uid://rvmvgdaq26wa"]
 
+[ext_resource type="Texture2D" uid="uid://dypdgj8klakah" path="res://assets/configcredits/maincredits.png" id="1_oqgs5"]
 [ext_resource type="PackedScene" uid="uid://br37ut64hop1b" path="res://scenes/back_button.tscn" id="1_p38dx"]
 [ext_resource type="Script" uid="uid://iu5u2a4weyc8" path="res://scripts/back_button.gd" id="2_oqgs5"]
 
 [node name="CreditsMenu" type="Node2D" unique_id=765024559]
 
-[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1941696513]
-color = Color(0, 0, 0, 1)
-polygon = PackedVector2Array(88, 78, 448, 27, 841, 39, 1047, 153, 1063, 393, 888, 502, 660, 587, 348, 597, 169, 449, 52, 229)
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1885576296]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_oqgs5")
 
 [node name="BackButton" parent="." unique_id=1512548819 instance=ExtResource("1_p38dx")]
-position = Vector2(990, 322)
+position = Vector2(536, 298)
 script = ExtResource("2_oqgs5")
-
-[node name="Label" type="Label" parent="." unique_id=245842073]
-offset_left = 484.0
-offset_top = 93.0
-offset_right = 662.0
-offset_bottom = 116.0
-text = "This is the credits menu"
-
-[node name="Label2" type="Label" parent="." unique_id=1951468372]
-offset_left = 453.0
-offset_top = 378.0
-offset_right = 675.0
-offset_bottom = 401.0
-text = "Pretend this is a back button"

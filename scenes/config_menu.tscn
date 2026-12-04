@@ -1,67 +1,79 @@
 [gd_scene format=3 uid="uid://dojjmw1fhwqhq"]
 
+[ext_resource type="Script" uid="uid://c0juu3l06lbpg" path="res://scripts/config_menu.gd" id="1_aovxh"]
+[ext_resource type="Texture2D" uid="uid://bp1avessdmgd8" path="res://assets/configcredits/baseconfig.png" id="1_e7gat"]
+[ext_resource type="Texture2D" uid="uid://ctuhsrru8wit3" path="res://assets/configcredits/configcircle.png" id="2_5hqkn"]
 [ext_resource type="Script" uid="uid://iu5u2a4weyc8" path="res://scripts/back_button.gd" id="2_j40si"]
 [ext_resource type="PackedScene" uid="uid://br37ut64hop1b" path="res://scenes/back_button.tscn" id="2_w3g5u"]
 [ext_resource type="Script" uid="uid://cjnp7eljdoq1v" path="res://scripts/music_volume_slider.gd" id="3_j40si"]
 [ext_resource type="Script" uid="uid://4itu87tdjn52" path="res://scripts/sfx_volume_slider.gd" id="4_obmnh"]
 
-[node name="ConfigMenu" type="Node2D" unique_id=765024559]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_isi07"]
+size = Vector2(149.5, 105)
 
-[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1941696513]
-polygon = PackedVector2Array(88, 78, 448, 27, 841, 39, 1047, 153, 1063, 393, 888, 502, 660, 587, 348, 597, 169, 449, 52, 229)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y7yvu"]
+size = Vector2(157, 106)
+
+[node name="ConfigMenu" type="Node2D" unique_id=765024559]
+script = ExtResource("1_aovxh")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1234281029]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_e7gat")
 
 [node name="BackButton" parent="." unique_id=1512548819 instance=ExtResource("2_w3g5u")]
-position = Vector2(990, 322)
+position = Vector2(527, 303)
 script = ExtResource("2_j40si")
 
-[node name="Label" type="Label" parent="." unique_id=245842073]
-offset_left = 484.0
-offset_top = 93.0
-offset_right = 662.0
-offset_bottom = 116.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "This is the config menu"
-
-[node name="Label3" type="Label" parent="." unique_id=1358987525]
-offset_left = 510.0
-offset_top = 238.0
-offset_right = 688.0
-offset_bottom = 261.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "Music volume"
-
-[node name="Label2" type="Label" parent="." unique_id=1951468372]
-offset_left = 462.0
-offset_top = 415.0
-offset_right = 684.0
-offset_bottom = 438.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "Pretend this is a back button"
-
-[node name="Label4" type="Label" parent="." unique_id=1849467224]
-offset_left = 508.0
-offset_top = 322.0
-offset_right = 686.0
-offset_bottom = 345.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "SFX volume"
-
 [node name="MusicVolumeSlider" type="HSlider" parent="." unique_id=1669871987]
-offset_left = 353.0
-offset_top = 277.0
-offset_right = 771.0
-offset_bottom = 293.0
+offset_left = 447.0
+offset_top = 250.0
+offset_right = 933.0
+offset_bottom = 266.0
 max_value = 1.0
 step = 0.01
 value = 1.0
 script = ExtResource("3_j40si")
 
 [node name="SFXVolumeSlider" type="HSlider" parent="." unique_id=110854473]
-offset_left = 355.0
-offset_top = 360.0
-offset_right = 773.0
-offset_bottom = 376.0
+offset_left = 455.0
+offset_top = 325.0
+offset_right = 934.0
+offset_bottom = 341.0
 max_value = 1.0
 step = 0.01
 value = 1.0
 script = ExtResource("4_obmnh")
+
+[node name="on" type="Area2D" parent="." unique_id=259601292]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="on" unique_id=419975197]
+position = Vector2(302.25, 497.5)
+shape = SubResource("RectangleShape2D_isi07")
+
+[node name="off" type="Area2D" parent="." unique_id=1101031405]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="off" unique_id=1728072642]
+position = Vector2(476.5, 496)
+shape = SubResource("RectangleShape2D_y7yvu")
+
+[node name="on2" type="TextureRect" parent="." unique_id=2060948147]
+offset_left = -182.0
+offset_top = 4.0
+offset_right = 970.0
+offset_bottom = 652.0
+texture = ExtResource("2_5hqkn")
+
+[node name="off2" type="TextureRect" parent="." unique_id=125536985]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_5hqkn")
+
+[connection signal="input_event" from="on" to="." method="_on_on_input_event"]
+[connection signal="mouse_entered" from="on" to="." method="_on_on_mouse_entered"]
+[connection signal="mouse_exited" from="on" to="." method="_on_on_mouse_exited"]
+[connection signal="input_event" from="off" to="." method="_on_off_input_event"]
+[connection signal="mouse_entered" from="off" to="." method="_on_off_mouse_entered"]
+[connection signal="mouse_exited" from="off" to="." method="_on_off_mouse_exited"]

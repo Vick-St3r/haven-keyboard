@@ -271,15 +271,20 @@ stream = ExtResource("25_mp5ul")
 autoplay = true
 
 [node name="Label" type="Label" parent="." unique_id=1829844784]
-offset_left = 371.0
-offset_top = 383.0
-offset_right = 737.0
-offset_bottom = 497.0
+offset_left = 369.0
+offset_top = 153.0
+offset_right = 735.0
+offset_bottom = 384.0
 theme_override_colors/font_color = Color(0.44484326, 0.44484332, 0.4448432, 1)
 theme_override_fonts/font = ExtResource("7_txhiu")
 theme_override_font_sizes/font_size = 28
 text = "Tab -> Go to errors
-Bounce back and fix your errors
+
+
+
+
+
+Bounce back and fix your errors!
 "
 horizontal_alignment = 1
 

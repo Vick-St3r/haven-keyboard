@@ -94,7 +94,6 @@ func process_input_A():
 					if was_new_word_added():
 						combo += 1
 						streak_bonus += combo * 5
-						print(streak_bonus)
 						play_score_popup()
 						play_combo_effects()
 					

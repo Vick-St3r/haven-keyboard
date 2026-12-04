@@ -125,15 +125,15 @@ func _process(delta: float) -> void:
 	wpm = (total_characters_typed/5)/(minutes +0.000001)
 	wpmnote.text = "WPM: \n" + str(wpm)
 	accuracy_note.text = "Accuracy: \n" + str(roundi(textedit.accuracy)) + "%"
-	score = wpm * textedit.accuracy
+	score = wpm * textedit.accuracy + textedit.streak_bonus
 	
-	if score >= 7000:
+	if score >= 8000:
 		grade.text = "A"
-	elif score >= 6000: 
+	elif score >= 7000: 
 		grade.text = "B"
-	elif score >= 5000: 
+	elif score >= 6000: 
 		grade.text = "C"
-	elif score >= 4000: 
+	elif score >= 5000: 
 		grade.text = "D"
 	else:
 		grade.text = "F"

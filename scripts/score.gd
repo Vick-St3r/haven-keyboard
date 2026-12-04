@@ -98,6 +98,6 @@ func _input(event: InputEvent) -> void:
 		if event.keycode == KEY_TAB:
 			# restart
 			get_tree().change_scene_to_file("res://scenes/main_game.tscn")
-		if event.keycode == KEY_SPACE:
+		if event.keycode == KEY_ENTER:
 			# return to main menu
 			get_tree().change_scene_to_file("res://scenes/background.tscn")

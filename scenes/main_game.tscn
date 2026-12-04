@@ -30,6 +30,7 @@
 [ext_resource type="AudioStream" uid="uid://d2ihrt0qctaox" path="res://assets/audio/sinister_smith.ogg" id="27_x3ega"]
 [ext_resource type="PackedScene" uid="uid://c7f86idp0asoc" path="res://scenes/combo_sfx.tscn" id="29_rr87q"]
 [ext_resource type="AudioStream" uid="uid://bthimpgjwbhkj" path="res://assets/audio/nextroundsfx.wav" id="30_rr87q"]
+[ext_resource type="PackedScene" uid="uid://d2sl8c024qyem" path="res://scenes/score_popup.tscn" id="31_dp0eu"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
 animations = [{
@@ -327,6 +328,8 @@ bus = &"Music"
 
 [node name="NextRoundSFX" type="AudioStreamPlayer" parent="." unique_id=829274389]
 stream = ExtResource("30_rr87q")
+
+[node name="ScorePopup" parent="." unique_id=1036565579 instance=ExtResource("31_dp0eu")]
 
 [connection signal="text_changed" from="TextEdit" to="." method="_on_text_edit_text_changed"]
 [connection signal="frame_changed" from="lefthand" to="lefthand" method="_on_frame_changed"]

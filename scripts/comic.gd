@@ -24,7 +24,7 @@ func _input(event: InputEvent) -> void:
 			if comic.frame == 4:
 				Global.comic_frame = comic.frame +1
 				TransitionManager.go_to_scene("res://scenes/typetutorial.tscn")
-			if comic.frame == 7:
+			elif comic.frame == 7:
 				TransitionManager.go_to_scene("res://scenes/bouncetutorial.tscn")
 			else:
 				#print("poo")

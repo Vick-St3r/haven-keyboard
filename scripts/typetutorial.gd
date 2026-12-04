@@ -72,7 +72,7 @@ func swapAtIndex(arr, index):
 func on_round_completion():
 	print("1st tut done")
 	Signalsender.badtext = targetText
-	TransitionManager.go_to_scene("res://scenes/bouncetutorial.tscn")
+	TransitionManager.go_to_scene("res://scenes/comic.tscn")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

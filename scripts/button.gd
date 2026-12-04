@@ -28,6 +28,6 @@ func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) 
 		if event.button_index == MOUSE_BUTTON_LEFT && clickable:
 			button.animation = "click"
 			if !Global.tutorial_done:
-				TransitionManager.go_to_scene("res://scenes/typetutorial.tscn")
+				TransitionManager.go_to_scene("res://scenes/comic.tscn")
 			else:
 				main_menu.show_menu(main_menu.play_menu)

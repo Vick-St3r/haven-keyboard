@@ -1,3 +1,274 @@
 [gd_scene format=3 uid="uid://d3f5pa0mvccls"]
 
+[ext_resource type="Texture2D" uid="uid://qi5t6c21c2sr" path="res://assets/maingame/betterfloor.png" id="1_run07"]
+[ext_resource type="Script" uid="uid://c14gpda5q01dh" path="res://scripts/bouncetutorial.gd" id="1_yd8om"]
+[ext_resource type="Texture2D" uid="uid://kpj48414w7s0" path="res://assets/maingame/topofdesk.png" id="2_yd8om"]
+[ext_resource type="Texture2D" uid="uid://71xhl7ul8is4" path="res://assets/righthand/handframe1.png" id="3_amlrs"]
+[ext_resource type="Texture2D" uid="uid://drubkmm0fqx7o" path="res://assets/righthand/handframe2.png" id="4_vaprr"]
+[ext_resource type="Texture2D" uid="uid://cveluhx3ch4iu" path="res://assets/righthand/handframe3.png" id="5_o7nf7"]
+[ext_resource type="Texture2D" uid="uid://bk6ard5xlkxcb" path="res://assets/maingame/gradeuifixed.png" id="6_id1rp"]
+[ext_resource type="FontFile" uid="uid://lsxuyc7dq7r5" path="res://assets/font/Pangolin-Regular.ttf" id="7_txhiu"]
+[ext_resource type="Texture2D" uid="uid://0q2frksy0tac" path="res://assets/red circle/circle1.png" id="8_fgmn4"]
+[ext_resource type="Texture2D" uid="uid://bmwekwkdb1b0n" path="res://assets/red circle/circle2.png" id="9_j7v6e"]
+[ext_resource type="Texture2D" uid="uid://bq0tlbq2pxddf" path="res://assets/red circle/circle3.png" id="10_kdk1j"]
+[ext_resource type="Texture2D" uid="uid://baqgtxa0ase7l" path="res://assets/maingame/wpmmm.png" id="11_am4pc"]
+[ext_resource type="Texture2D" uid="uid://b8qgyay5rndat" path="res://assets/maingame/stopwatch.png" id="12_1eb14"]
+[ext_resource type="Script" uid="uid://wk6n20yv77cp" path="res://scripts/text_edit.gd" id="13_v4wor"]
+[ext_resource type="Texture2D" uid="uid://dq7oq0q10i8p4" path="res://assets/lefthand/LEFFTHANDseven.png" id="14_4d2hg"]
+[ext_resource type="Texture2D" uid="uid://mospmst0cav1" path="res://assets/lefthand/LEFTHANDeight.png" id="15_7xwsr"]
+[ext_resource type="Texture2D" uid="uid://cryvswybk82o4" path="res://assets/lefthand/LEFTHANDnine.png" id="16_7ddfm"]
+[ext_resource type="Texture2D" uid="uid://cnbojgs8qrgr4" path="res://assets/lefthand/lefthandone.png" id="17_xaih7"]
+[ext_resource type="Texture2D" uid="uid://c0ndpo1nmbuxw" path="res://assets/lefthand/lefthandtwo.png" id="18_ekoan"]
+[ext_resource type="Texture2D" uid="uid://dimdordoobb8y" path="res://assets/lefthand/lefthandthree.png" id="19_s670u"]
+[ext_resource type="Texture2D" uid="uid://brus74x6kvwid" path="res://assets/lefthand/lefthandfour.png" id="20_qh0nd"]
+[ext_resource type="Texture2D" uid="uid://b2skelgadwu7n" path="res://assets/lefthand/lefthandfive.png" id="21_s5pyp"]
+[ext_resource type="Texture2D" uid="uid://c8aos87o8xh47" path="res://assets/lefthand/lefthandsix.png" id="22_7mav1"]
+[ext_resource type="Script" uid="uid://bpdvwaxxws44j" path="res://scripts/lefthand.gd" id="23_48wor"]
+[ext_resource type="PackedScene" uid="uid://dyhusmoefy2au" path="res://scenes/camerashake.tscn" id="24_yt554"]
+[ext_resource type="AudioStream" uid="uid://bcqhgtsi7yhcl" path="res://assets/audio/soundtrack.wav" id="25_mp5ul"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1w1e3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_amlrs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_vaprr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_o7nf7")
+}],
+"loop": 1,
+"name": &"hand",
+"speed": 4.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hsm6h"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_fgmn4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_j7v6e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_kdk1j")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_47c0v"]
+color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7mtwp"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ifs0a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_4d2hg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_7xwsr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_7ddfm")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_xaih7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_ekoan")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_s670u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_qh0nd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_s5pyp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_7mav1")
+}],
+"loop": 0,
+"name": &"intro",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("22_7mav1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_s5pyp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_qh0nd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_s670u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_ekoan")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_xaih7")
+}],
+"loop": 0,
+"name": &"outro",
+"speed": 12.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1xo6v"]
+line_spacing = -1.0
+font_color = Color(0, 0, 0, 1)
+
 [node name="bouncetutorial" type="Node" unique_id=6574871]
+script = ExtResource("1_yd8om")
+
+[node name="bg" type="TextureRect" parent="." unique_id=1279435113]
+offset_left = 2.0
+offset_top = 3.0
+offset_right = 1154.0
+offset_bottom = 651.0
+texture = ExtResource("1_run07")
+
+[node name="deskpaper" type="TextureRect" parent="." unique_id=677957482]
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("2_yd8om")
+
+[node name="hand" type="AnimatedSprite2D" parent="." unique_id=1412088231]
+position = Vector2(979, 458)
+sprite_frames = SubResource("SpriteFrames_1w1e3")
+animation = &"hand"
+autoplay = "hand"
+
+[node name="grade" type="TextureRect" parent="." unique_id=719670226]
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("6_id1rp")
+
+[node name="actualgrade" type="Label" parent="grade" unique_id=1902333204]
+layout_mode = 0
+offset_left = 345.0
+offset_top = 21.0
+offset_right = 392.0
+offset_bottom = 112.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("7_txhiu")
+theme_override_font_sizes/font_size = 72
+text = "C"
+
+[node name="redcircle" type="AnimatedSprite2D" parent="grade" unique_id=430148490]
+position = Vector2(572, 322)
+sprite_frames = SubResource("SpriteFrames_hsm6h")
+autoplay = "default"
+
+[node name="stickynote" type="Sprite2D" parent="." unique_id=707033140]
+position = Vector2(183, 209)
+texture = ExtResource("11_am4pc")
+
+[node name="wpm" type="Label" parent="stickynote" unique_id=1469869727]
+offset_left = -75.0
+offset_top = -67.0
+offset_right = 48.0
+offset_bottom = 8.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/paragraph_spacing = -10
+theme_override_fonts/font = ExtResource("7_txhiu")
+theme_override_font_sizes/font_size = 28
+text = "WPM: 
+"
+
+[node name="accuracy" type="Label" parent="stickynote" unique_id=1991995487]
+offset_left = -76.0
+offset_top = -2.0
+offset_right = 47.0
+offset_bottom = 73.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/paragraph_spacing = -10
+theme_override_fonts/font = ExtResource("7_txhiu")
+theme_override_font_sizes/font_size = 28
+text = "Accuracy:"
+
+[node name="clock" type="Sprite2D" parent="." unique_id=1307843867]
+position = Vector2(1021, 53)
+texture = ExtResource("12_1eb14")
+
+[node name="time" type="Label" parent="clock" unique_id=1072617514]
+offset_left = -38.0
+offset_top = 12.0
+offset_right = 36.0
+offset_bottom = 66.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("7_txhiu")
+theme_override_font_sizes/font_size = 42
+text = "100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="texttype" type="RichTextLabel" parent="." unique_id=1560526780]
+offset_left = 302.0
+offset_top = 184.0
+offset_right = 799.0
+offset_bottom = 491.0
+theme_override_colors/default_color = Color(0.46229059, 0.46229059, 0.46229059, 1)
+theme_override_fonts/normal_font = ExtResource("7_txhiu")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+
+[node name="TextEdit" type="TextEdit" parent="." unique_id=775689303]
+offset_left = 186.0
+offset_top = 78.0
+offset_right = 746.0
+offset_bottom = 548.0
+theme_override_colors/caret_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_constants/caret_width = 2
+theme_override_constants/line_spacing = 0
+theme_override_fonts/font = ExtResource("7_txhiu")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxLine_47c0v")
+theme_override_styles/focus = SubResource("StyleBoxTexture_7mtwp")
+wrap_mode = 1
+script = ExtResource("13_v4wor")
+
+[node name="lefthand" type="AnimatedSprite2D" parent="." unique_id=1114721475]
+visible = false
+position = Vector2(578, 327)
+sprite_frames = SubResource("SpriteFrames_ifs0a")
+animation = &"idle"
+script = ExtResource("23_48wor")
+
+[node name="correctext" type="Label" parent="lefthand" unique_id=801964069]
+offset_left = -383.99997
+offset_top = 129.0
+offset_right = -78.1214
+offset_bottom = 263.0
+rotation = 0.061086524
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("7_txhiu")
+text = "Photosynthesis is a system of biological processes by which photopigment-bearing autotrophic organisms, such as most plants, algae and cyanobacteria, convert light energy—typically from sunlight—into the chemical energy necessary to fuel their metabolism. "
+label_settings = SubResource("LabelSettings_1xo6v")
+autowrap_mode = 3
+
+[node name="Camera2D" parent="." unique_id=306515462 instance=ExtResource("24_yt554")]
+position = Vector2(578, 327)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1965368242]
+stream = ExtResource("25_mp5ul")
+autoplay = true
+
+[connection signal="text_changed" from="TextEdit" to="." method="_on_text_edit_text_changed"]
+[connection signal="frame_changed" from="lefthand" to="lefthand" method="_on_frame_changed"]

@@ -72,7 +72,7 @@ func swapAtIndex(arr, index):
 func on_round_completion():
 	print("1st tut done")
 	Signalsender.badtext = targetText
-	TransitionManager.go_to_scene("res://scenes/background.tscn")
+	TransitionManager.go_to_scene("res://scenes/bouncetutorial.tscn")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -86,13 +86,13 @@ func _process(delta: float) -> void:
 	accuracy_note.text = "Accuracy: \n" + str(roundi(textedit.accuracy)) + "%"
 	score = wpm * textedit.accuracy
 	
-	if score >= 8000:
+	if score >= 7000:
 		grade.text = "A"
-	elif score >= 7000: 
-		grade.text = "B"
 	elif score >= 6000: 
-		grade.text = "C"
+		grade.text = "B"
 	elif score >= 5000: 
+		grade.text = "C"
+	elif score >= 4000: 
 		grade.text = "D"
 	else:
 		grade.text = "F"

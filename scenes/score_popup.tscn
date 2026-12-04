@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://d2sl8c024qyem"]
+
+[ext_resource type="Script" uid="uid://buv1l1o6tq6xv" path="res://scripts/score_popup.gd" id="1_pjppq"]
+[ext_resource type="FontFile" uid="uid://djxjl1bhxbly1" path="res://assets/font/Mogra-Regular.ttf" id="2_pjppq"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_15o5a"]
+font = ExtResource("2_pjppq")
+font_size = 60
+font_color = Color(0.55087495, 0.9999997, 0.7030606, 1)
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[node name="ScorePopup" type="Control" unique_id=1036565579]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_pjppq")
+label_settings = SubResource("LabelSettings_15o5a")

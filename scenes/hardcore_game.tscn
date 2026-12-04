@@ -30,6 +30,7 @@
 [ext_resource type="AudioStream" uid="uid://p7jxak7s8rgl" path="res://assets/audio/its_over.ogg" id="27_e64g8"]
 [ext_resource type="PackedScene" uid="uid://c7f86idp0asoc" path="res://scenes/combo_sfx.tscn" id="29_ia3t8"]
 [ext_resource type="AudioStream" uid="uid://bthimpgjwbhkj" path="res://assets/audio/nextroundsfx.wav" id="30_ve4gx"]
+[ext_resource type="PackedScene" uid="uid://d2sl8c024qyem" path="res://scenes/score_popup.tscn" id="31_qp6f3"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
 animations = [{
@@ -339,6 +340,8 @@ bus = &"Master"
 
 [node name="NextRoundSFX" type="AudioStreamPlayer" parent="." unique_id=513825824]
 stream = ExtResource("30_ve4gx")
+
+[node name="ScorePopup" parent="." unique_id=1036565579 instance=ExtResource("31_qp6f3")]
 
 [connection signal="text_changed" from="TextEdit" to="." method="_on_text_edit_text_changed"]
 [connection signal="frame_changed" from="lefthand" to="lefthand" method="_on_frame_changed"]

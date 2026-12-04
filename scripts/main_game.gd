@@ -111,7 +111,7 @@ func swapAtIndex(arr, index):
 	return arr;
 
 func startTimer():
-	Global.timeLimit = originalText.split(" ", false).size() * 1.5;
+	Global.timeLimit = originalText.split(" ", false).size() * 1.8;
 	timeLeft = Global.timeLimit;
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -126,13 +126,13 @@ func _process(delta: float) -> void:
 	accuracy_note.text = "Accuracy: \n" + str(roundi(textedit.accuracy)) + "%"
 	score = wpm * textedit.accuracy
 	
-	if score >= 8000:
+	if score >= 7000:
 		grade.text = "A"
-	elif score >= 7000: 
-		grade.text = "B"
 	elif score >= 6000: 
-		grade.text = "C"
+		grade.text = "B"
 	elif score >= 5000: 
+		grade.text = "C"
+	elif score >= 4000: 
 		grade.text = "D"
 	else:
 		grade.text = "F"

@@ -9,6 +9,7 @@ extends TextEdit
 @onready var speed_particles: CPUParticles2D = $"../SpeedParticles"
 @onready var screen_flash: AnimationPlayer = $"../Shaders/ScreenFlash"
 @onready var combo_sfx: AudioStreamPlayer = $"../ComboSFX"
+@onready var score_popup: Control = $"../ScorePopup"
 
 
 # Called when the node enters the scene tree for the first time.
@@ -45,6 +46,7 @@ var wrong_chars_typed = 0
 var accuracy : float = 0.0
 var best_words_done = 0
 var combo = 0
+var streak_bonus = 0
 
 func _on_text_changed() -> void:
 	var tween = create_tween()
@@ -91,6 +93,8 @@ func process_input_A():
 					# check that the added word wasn't typed previously
 					if was_new_word_added():
 						combo += 1
+						streak_bonus += combo * 5
+						play_score_popup()
 						play_combo_effects()
 					
 			else:
@@ -159,8 +163,10 @@ func was_new_word_added():
 	else:
 		return false
 
+func play_score_popup():
+	score_popup.floating_label("+" + str(combo * 5), Vector2(200 + randf_range(-50, 50), 500 + randf_range(-50, 50)))
+
 func play_combo_effects():
-	print(combo)
 	# set intensity depending on combo
 	var intensity = min(combo, 7);
 	

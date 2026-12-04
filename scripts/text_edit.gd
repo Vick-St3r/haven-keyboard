@@ -25,17 +25,18 @@ var prev_text = ""
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	# speed particle effect
-	sec += delta
-	if (sec >= particle_update_interval):	
-		var chars_added = max(0, actual_text.length() - prev_text.length())
-		var particle_speed = min(float(chars_added) / 3, 4)
-		var opacity = min(1, float(chars_added) / 3)
-		var tween = create_tween()
-		tween.tween_property(speed_particles, "speed_scale", particle_speed, 0.5)
-		tween.tween_property(speed_particles, "self_modulate:a", opacity, 0.2)
-		
-		sec = 0
-		prev_text = actual_text
+	if !Global.tutorial:
+		sec += delta
+		if (sec >= particle_update_interval):	
+			var chars_added = max(0, actual_text.length() - prev_text.length())
+			var particle_speed = min(float(chars_added) / 3, 4)
+			var opacity = min(1, float(chars_added) / 3)
+			var tween = create_tween()
+			tween.tween_property(speed_particles, "speed_scale", particle_speed, 0.5)
+			tween.tween_property(speed_particles, "self_modulate:a", opacity, 0.2)
+			
+			sec = 0
+			prev_text = actual_text
 	
 	
 var actual_text = ""
@@ -57,9 +58,10 @@ func _on_text_changed() -> void:
 		accuracy = float(total_chars_typed - wrong_chars_typed) / total_chars_typed * 100
 	else:
 		process_input_B()
-		particles.global_position = get_caret_draw_pos() + global_position
-		particles.global_position.y -= 15
-		particles.restart()
+		if !Global.tutorial:
+			particles.global_position = get_caret_draw_pos() + global_position
+			particles.global_position.y -= 15
+			particles.restart()
 
 func process_input_A():
 	var prev_length = main_game.targetText.length()

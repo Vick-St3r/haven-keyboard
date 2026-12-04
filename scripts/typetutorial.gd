@@ -17,7 +17,7 @@ var curSentence = 0;
 var badSentenceDone = false;
 var sec: float = 0.0
 var timeLeft: float = 100;
-var originalText = "This is the tutorial text for now. I will write an actual text when I get home or someone else can do that."
+#var originalText = "This is the tutorial text for now. I will write an actual text when I get home or someone else can do that."
 
 var total_characters_typed: int = 0
 var previous_length: int = 0
@@ -33,8 +33,8 @@ var score: float = 0.0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Global.tutorial = true
-	originalText = clean_string(originalText)
-	targetText = scrambleText(originalText)
+	#originalText = clean_string(originalText)
+	targetText = Global.tutorial_text_scrambled
 	textedit.set_text(targetText)
 	
 	textedit.position.x = targetTextDisplay.position.x

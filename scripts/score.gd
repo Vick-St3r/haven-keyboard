@@ -48,13 +48,13 @@ func _ready() -> void:
 	scoretext.text = str(int(score))
 	accuracytext.text = str(int(accuracy)) + "%"
 
-	if wpm >= 80:
+	if wpm >= 70:
 		wpmchar.text = "E"
 		wpmfeed.text = "Your knowledge is evident and your speed is clear."
-	elif wpm >= 70: 
+	elif wpm >= 60: 
 		wpmchar.text = "G"
 		wpmfeed.text = "You ask meaningful questions."
-	elif wpm >= 60: 
+	elif wpm >= 50: 
 		wpmchar.text = "S"
 		wpmfeed.text = "You're encouraged to pay more attention in class."
 	else:
@@ -74,13 +74,13 @@ func _ready() -> void:
 		timechar.text = "E"
 		timefeed.text = "Your knowledge is evident and your speed is clear."
 	#--------------
-	if accuracy >= 98:
+	if accuracy >= 95:
 		accchar.text = "E"
 		accfeed.text = "Your writing is accurate and clear."
-	elif accuracy >= 96:
+	elif accuracy >= 90:
 		accchar.text = "G"
 		accfeed.text = "Your writing is clear."
-	elif accuracy >= 94:
+	elif accuracy >= 85:
 		accchar.text = "S"
 		accfeed.text = "You are encouraged to practice writing."
 	else: 

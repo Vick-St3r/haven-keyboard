@@ -11,7 +11,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_pwy0k")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"click",
 "speed": 5.0
 }, {
@@ -40,7 +40,6 @@ script = ExtResource("1_5ntok")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=8339230]
 sprite_frames = SubResource("SpriteFrames_xrivr")
-animation = &"click"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=2035742027]
 

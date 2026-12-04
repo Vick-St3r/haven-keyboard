@@ -1,0 +1,44 @@
+extends Node2D
+
+@onready var comic: AnimatedSprite2D = $AnimatedSprite2D
+var tween: Tween
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	comic.frame = 0
+	fade_frame()
+	
+	tween = create_tween()
+	tween.tween_property(comic, "modulate:a", 1.0, 3.0) 
+	tween.set_trans(Tween.TRANS_SINE) 
+	tween.set_ease(Tween.EASE_OUT)
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			print("poo")
+			change_frame(comic.frame+1)
+
+func change_frame(frame: int) -> void:
+	if tween and tween.is_running():
+		tween.kill()
+	comic.frame = frame
+	fade_frame()
+	#comic.modulate.a = 0.0
+	#tween = create_tween()
+	#tween.tween_property(comic, "modulate:a", 1.0, 3.0) 
+	#tween.set_trans(Tween.TRANS_SINE) 
+	#tween.set_ease(Tween.EASE_OUT)
+
+func fade_frame() -> void:
+	comic.modulate.a = 0.0
+	
+	tween = create_tween()
+	tween.tween_property(comic, "modulate:a", 1.0, 3.0) 
+	tween.set_trans(Tween.TRANS_SINE) 
+	tween.set_ease(Tween.EASE_OUT)

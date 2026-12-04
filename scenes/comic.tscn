@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://cev5pmlct3vfd"]
+
+[ext_resource type="Script" uid="uid://bbu6gx357kjls" path="res://scripts/comic.gd" id="1_618hr"]
+[ext_resource type="Texture2D" uid="uid://dpieht1p6wivu" path="res://assets/comic/GAMECOMIC1.png" id="1_vuijb"]
+[ext_resource type="Texture2D" uid="uid://dsrt16x2gnhpa" path="res://assets/comic/inbetween1.png" id="2_jppfe"]
+[ext_resource type="Texture2D" uid="uid://cketvj1nq0biv" path="res://assets/comic/GAMECOMIC2.png" id="2_w6byc"]
+[ext_resource type="Texture2D" uid="uid://g8dpafso2m53" path="res://assets/comic/GAMECOMIC3.png" id="3_a1yvj"]
+[ext_resource type="Texture2D" uid="uid://165fqgc4kwgg" path="res://assets/comic/GAMECOMIC4.png" id="4_p1cgm"]
+[ext_resource type="Texture2D" uid="uid://dxkgs8e5op4oc" path="res://assets/comic/GAMECOMIC5.png" id="5_jppfe"]
+[ext_resource type="Texture2D" uid="uid://d0qjnuabk3das" path="res://assets/comic/inbetween2.png" id="6_618hr"]
+[ext_resource type="Texture2D" uid="uid://ja5dcdjor11h" path="res://assets/comic/GAMECOMIC6.png" id="8_ogt5g"]
+[ext_resource type="AudioStream" uid="uid://c4t1m7mksa24j" path="res://assets/audio/intro.wav" id="9_drmm6"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_mq60m"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ioge6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_vuijb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_jppfe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_w6byc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_a1yvj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_p1cgm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_618hr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_jppfe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ogt5g")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 1.0
+}]
+
+[node name="comic" type="Node2D" unique_id=1692843298]
+script = ExtResource("1_618hr")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1075041537]
+modulate = Color(0, 0, 0, 1)
+offset_right = 1163.0
+offset_bottom = 666.0
+texture = SubResource("CanvasTexture_mq60m")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=687069687]
+position = Vector2(580, 328)
+sprite_frames = SubResource("SpriteFrames_ioge6")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1749422487]
+stream = ExtResource("9_drmm6")
+autoplay = true

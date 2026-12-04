@@ -177,9 +177,10 @@ func goToNextSentence():
 		textedit.set_text(targetText)
 		update_progress_label()
 	
-	camera.screen_shake(20, 0.2)
-	animation_player.play("shockwave")
-	animation_player.queue("RESET")
+	if Global.visualeffects:
+		camera.screen_shake(20, 0.2)
+		animation_player.play("shockwave")
+		animation_player.queue("RESET")
 
 func update_progress_label():
 	progress.text = str(curSentence+1) + "/" + str(originalSentences.size())

@@ -83,7 +83,7 @@ func process_input_A():
 			# allow adding a character if the following conditions are met:
 			# expected character is not a space
 			# OR expected character is a space, player has typed everything before correctly, and player types a space
-			if main_game.targetText[new_actual_text.length()-1] != ' ' || (actual_text == main_game.targetText.substr(0, new_actual_text.length()-1) && new_actual_text[new_actual_text.length()-1] == ' '):
+			if main_game.targetText[new_actual_text.length()-diff.length()] != ' ' || (actual_text == main_game.targetText.substr(0, new_actual_text.length()-1) && new_actual_text[new_actual_text.length()-1] == ' '):
 				actual_text += diff
 				# play screen flash on word completion
 				if actual_text == main_game.targetText.substr(0, actual_text.length()) && actual_text[actual_text.length()-1] == ' ':

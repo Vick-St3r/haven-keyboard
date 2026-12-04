@@ -30,7 +30,7 @@ func _process(delta: float) -> void:
 @onready var config_button: Node2D = $config
 @onready var credits_button: Node2D = $credits
 
-const hidden_pos = Vector2(0, -600)
+const hidden_pos = Vector2(0, -650)
 var menu_tween
 var active_menu = null
 

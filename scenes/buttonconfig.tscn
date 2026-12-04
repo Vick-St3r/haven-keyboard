@@ -27,7 +27,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("4_o4f72")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"hover",
 "speed": 5.0
 }]

@@ -88,4 +88,6 @@ label_settings = SubResource("LabelSettings_isi07")
 horizontal_alignment = 1
 autowrap_mode = 3
 
+[connection signal="button_down" from="skip" to="." method="_on_skip_button_down"]
+[connection signal="button_up" from="skip" to="." method="_on_skip_button_up"]
 [connection signal="pressed" from="skip" to="." method="_on_skip_pressed"]

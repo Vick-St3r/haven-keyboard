@@ -24,4 +24,5 @@ func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) 
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		button.play("clicked")
 		await get_tree().create_timer(0.3).timeout
-		TransitionManager.go_to_scene("res://scenes/main_game.tscn")
+		var path = get_tree().current_scene.scene_file_path
+		TransitionManager.go_to_scene(path)

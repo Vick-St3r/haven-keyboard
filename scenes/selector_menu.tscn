@@ -62,7 +62,7 @@ offset_right = 159.0
 offset_bottom = 114.0
 texture_normal = ExtResource("6_d1dru")
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=582282139]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=305851541]
 stream = ExtResource("7_3kvbx")
 autoplay = true
 bus = &"Music"

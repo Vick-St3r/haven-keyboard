@@ -59,4 +59,5 @@ position = Vector2(48, -684.38)
 position = Vector2(45, -687)
 
 [node name="PlayMenu" parent="." unique_id=177572473 instance=ExtResource("12_b6e46")]
+visible = false
 position = Vector2(47, -684)

@@ -340,6 +340,7 @@ bus = &"Master"
 
 [node name="NextRoundSFX" type="AudioStreamPlayer" parent="." unique_id=513825824]
 stream = ExtResource("30_ve4gx")
+bus = &"SFX"
 
 [node name="ScorePopup" parent="." unique_id=1036565579 instance=ExtResource("31_qp6f3")]
 label_settings = null

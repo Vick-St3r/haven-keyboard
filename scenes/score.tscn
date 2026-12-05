@@ -1098,3 +1098,4 @@ texture = ExtResource("5_xcjqx")
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1348627177]
 stream = ExtResource("6_xcjqx")
 autoplay = true
+bus = &"Music"

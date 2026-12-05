@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://6muuv51vqtcq"]
+
+[ext_resource type="Script" uid="uid://80vu8uq13gcn" path="res://scripts/selector_menu.gd" id="1_3d1xg"]
+[ext_resource type="Texture2D" uid="uid://badx3dxv1hkuq" path="res://assets/selectormenu/notebookbg.png" id="1_g6cxa"]
+[ext_resource type="Texture2D" uid="uid://ci4m2v6tb7let" path="res://assets/selectormenu/hardcorebook.png" id="2_3d1xg"]
+[ext_resource type="Texture2D" uid="uid://cqqloyk5qjl8h" path="res://assets/selectormenu/tutorialbook.png" id="3_d1dru"]
+[ext_resource type="Texture2D" uid="uid://bwdvvoryw5m1j" path="res://assets/selectormenu/normalbook.png" id="4_3kvbx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_isi07"]
+size = Vector2(331, 618.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y7yvu"]
+size = Vector2(332, 638)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mq60m"]
+size = Vector2(431, 597)
+
+[node name="selector_menu" type="Node2D" unique_id=2143117849]
+script = ExtResource("1_3d1xg")
+
+[node name="bg" type="TextureRect" parent="." unique_id=1213453584]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_g6cxa")
+
+[node name="hardcore" type="Sprite2D" parent="." unique_id=764824941]
+position = Vector2(243, 496)
+texture = ExtResource("2_3d1xg")
+
+[node name="Area2D" type="Area2D" parent="hardcore" unique_id=1152613715]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hardcore/Area2D" unique_id=1507535309]
+position = Vector2(-52, -3.75)
+shape = SubResource("RectangleShape2D_isi07")
+
+[node name="tutorial" type="Sprite2D" parent="." unique_id=1959429697]
+position = Vector2(910, 496)
+texture = ExtResource("3_d1dru")
+
+[node name="tutorial" type="Area2D" parent="tutorial" unique_id=1171472458]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="tutorial/tutorial" unique_id=1015208818]
+position = Vector2(57, -4)
+shape = SubResource("RectangleShape2D_y7yvu")
+
+[node name="normal" type="Sprite2D" parent="." unique_id=2054222355]
+position = Vector2(577, 554)
+texture = ExtResource("4_3kvbx")
+
+[node name="normal" type="Area2D" parent="normal" unique_id=1461976155]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="normal/normal" unique_id=1270620740]
+position = Vector2(3.5, -5.5)
+shape = SubResource("RectangleShape2D_mq60m")
+
+[connection signal="input_event" from="hardcore/Area2D" to="." method="_on_area_2d_input_event"]
+[connection signal="mouse_shape_entered" from="hardcore/Area2D" to="." method="_on_area_2d_mouse_shape_entered"]
+[connection signal="mouse_shape_exited" from="hardcore/Area2D" to="." method="_on_area_2d_mouse_shape_exited"]
+[connection signal="input_event" from="tutorial/tutorial" to="." method="_on_tutorial_input_event"]
+[connection signal="mouse_shape_entered" from="tutorial/tutorial" to="." method="_on_tutorial_mouse_shape_entered"]
+[connection signal="mouse_shape_exited" from="tutorial/tutorial" to="." method="_on_tutorial_mouse_shape_exited"]
+[connection signal="input_event" from="normal/normal" to="." method="_on_normal_input_event"]
+[connection signal="mouse_shape_entered" from="normal/normal" to="." method="_on_normal_mouse_shape_entered"]
+[connection signal="mouse_shape_exited" from="normal/normal" to="." method="_on_normal_mouse_shape_exited"]

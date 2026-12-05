@@ -2,13 +2,23 @@ extends Control
 
 @export var label_settings: LabelSettings
 @export var fade_color: Color
+const font = preload("res://assets/font/Mogra-Regular.ttf")
 var tween: Tween
 
 func floating_label(text: String, spawn_position: Vector2):
 	#create + set up label
-	var label = Label.new()
-	label.text = text 
-	label.label_settings = label_settings
+	var label = RichTextLabel.new()
+	label.bbcode_enabled = true
+	label.fit_content = true
+	label.scroll_active = false
+	label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	label.clip_contents = false
+	label.add_theme_font_size_override("normal_font_size", 60)
+	label.add_theme_font_override("normal_font", font)
+	label.add_theme_constant_override("outline_size", 10)
+	label.add_theme_color_override("font_outline_color", Color.BLACK)
+	label.text = "[rainbow freq=0.1 sat=0.5 val=1.0 speed=20.0]" + text + "[/rainbow]"
+	#label.label_settings = label_settings
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.z_index = 10
 	label.top_level = true 

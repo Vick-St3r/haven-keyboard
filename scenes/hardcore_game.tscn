@@ -342,6 +342,7 @@ bus = &"Master"
 stream = ExtResource("30_ve4gx")
 
 [node name="ScorePopup" parent="." unique_id=1036565579 instance=ExtResource("31_qp6f3")]
+label_settings = null
 
 [connection signal="text_changed" from="TextEdit" to="." method="_on_text_edit_text_changed"]
 [connection signal="frame_changed" from="lefthand" to="lefthand" method="_on_frame_changed"]

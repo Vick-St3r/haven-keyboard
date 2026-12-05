@@ -1,8 +1,6 @@
 ### need to add signal sending stuff
 extends Node
 
-signal first(targetText: String)
-
 @onready var textedit = $TextEdit
 var targetText = "";
 @onready var targetTextDisplay = $texttype
@@ -100,8 +98,15 @@ func _process(delta: float) -> void:
 	# player loses
 	if timeLeft <= 0:
 		grade.text = "F";
-		#sendvariables()
-		get_tree().change_scene_to_file("res://scenes/score.tscn")
+		sendvariables()
+		get_tree().change_scene_to_file("res://scenes/background.tscn")
 	
 func _on_text_edit_text_changed() -> void:
 	total_characters_typed = textedit.actual_text.length() + characters_already_typed
+
+func sendvariables():
+	Signalsender.final_grade = grade.text
+	Signalsender.final_wpm = wpm
+	Signalsender.final_sec = sec
+	Signalsender.final_accuracy = textedit.accuracy
+	Signalsender.final_score = score

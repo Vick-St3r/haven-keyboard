@@ -1,5 +1,7 @@
 extends Node
 
+signal reportcard(grade: String, wpm: float, sec: float, accuracy: float, score: float)
+
 @onready var textedit = $TextEdit
 var targetText = "";
 @onready var targetTextDisplay = $texttype
@@ -14,6 +16,7 @@ var curSentence = 0;
 var badSentenceDone = true;
 var sec: float = 0.0
 var timeLeft: float = 100;
+var accuracy: float = 0.0
 #var originalText = "This is the tutorial text for now. I will write an actual text when I get home or someone else can do that."
 
 var total_characters_typed: int = 0
@@ -29,6 +32,12 @@ var score: float = 0.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	grade.text = Signalsender.final_grade
+	wpm = Signalsender.final_wpm
+	sec = Signalsender.final_sec
+	accuracy = Signalsender.final_accuracy
+	score = Signalsender.final_score
+	
 	Global.tutorial = true
 	targetText = Global.tutorial_text_original
 	textedit.set_text(Global.tutorial_text_scrambled)
@@ -42,8 +51,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	sec += delta
-	timeLeft -= delta
+	timeLeft -= sec
 	timertext.text = str(int(timeLeft))
 	minutes = sec/60
 	wpm = (total_characters_typed/5)/(minutes +0.000001)
@@ -66,7 +74,7 @@ func _process(delta: float) -> void:
 	if timeLeft <= 0:
 		grade.text = "F";
 		#sendvariables()
-		get_tree().change_scene_to_file("res://scenes/score.tscn")
+		get_tree().change_scene_to_file("res://scenes/background.tscn")
 
 func on_round_completion():
 	print("2nd tut done")

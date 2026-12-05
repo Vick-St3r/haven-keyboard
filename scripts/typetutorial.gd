@@ -76,8 +76,8 @@ func on_round_completion():
 func _process(delta: float) -> void:
 	#time + wpm calculations
 	sec += delta
-	timeLeft -= delta
-	timertext.text = str(int(timeLeft))
+	#timeLeft -= delta
+	#timertext.text = str(int(timeLeft))
 	minutes = sec/60
 	wpm = (total_characters_typed/5)/(minutes +0.000001)
 	wpmnote.text = "WPM: \n" + str(wpm)

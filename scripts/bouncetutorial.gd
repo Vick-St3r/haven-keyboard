@@ -51,8 +51,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	timeLeft -= sec
-	timertext.text = str(int(timeLeft))
+	#timeLeft -= sec
+	#timertext.text = str(int(timeLeft))
 	minutes = sec/60
 	wpm = (total_characters_typed/5)/(minutes +0.000001)
 	wpmnote.text = "WPM: \n" + str(wpm)

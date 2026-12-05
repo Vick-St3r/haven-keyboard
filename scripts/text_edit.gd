@@ -321,3 +321,9 @@ func _gui_input(event: InputEvent) -> void:
 			if event.keycode == KEY_TAB && get_parent().name != "hardcore game":
 				move_caret_to_error()
 				accept_event();
+	
+	# return to main menu
+	if event is InputEventKey:
+		if event.keycode == KEY_QUOTELEFT:
+			TransitionManager.go_to_scene("res://scenes/background.tscn")
+			accept_event()

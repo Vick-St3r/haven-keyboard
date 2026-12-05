@@ -27,6 +27,7 @@ var wpm: int = 0
 var characters_already_typed = 0;
 var minutes: float = 0.0
 var score: float = 0.0
+var going = true
 
 @onready var wpmnote = $stickynote/wpm
 @onready var accuracy_note = $stickynote/accuracy
@@ -139,10 +140,11 @@ func _process(delta: float) -> void:
 		grade.text = "F"
 
 	# player loses
-	if timeLeft <= 0:
+	if timeLeft <= 0 && going:
+		going = false
 		grade.text = "F";
 		sendvariables()
-		get_tree().change_scene_to_file("res://scenes/score.tscn")
+		TransitionManager.go_to_scene("res://scenes/score.tscn")
 
 func _on_text_edit_text_changed() -> void:
 	total_characters_typed = textedit.actual_text.length() + characters_already_typed
@@ -174,7 +176,7 @@ func goToNextSentence():
 	# end game once the player finishes the last sentence
 	if curSentence >= originalSentences.size():
 		sendvariables()
-		get_tree().change_scene_to_file("res://scenes/score.tscn")
+		TransitionManager.go_to_scene("res://scenes/score.tscn")
 	else:
 		setTargetText(scrambledSentences[curSentence].strip_edges() + ".")
 		

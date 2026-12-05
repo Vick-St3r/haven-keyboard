@@ -70,3 +70,15 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey:
 		if event.keycode == KEY_ESCAPE:
 			hide_menus()
+
+var is_fullscreen = false
+
+func toggle_fullscreen() -> void:
+	is_fullscreen = not is_fullscreen
+
+	if is_fullscreen:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	else:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+
+	#_update_fullscreen_color()

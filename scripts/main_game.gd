@@ -182,8 +182,8 @@ func goToNextSentence():
 		textedit.set_text(targetText)
 		update_progress_label()
 	
+	next_round_sfx.play()
 	if Global.visualeffects:
-		next_round_sfx.play()
 		camera.screen_shake(20, 0.2)
 		animation_player.play("shockwave")
 		animation_player.queue("RESET")

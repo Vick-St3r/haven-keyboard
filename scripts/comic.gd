@@ -2,6 +2,7 @@ extends Node2D
 
 @onready var comic: AnimatedSprite2D = $AnimatedSprite2D
 @onready var skip = $skip
+@onready var countdown: Label = $countdown
 
 var holdsec = 0
 var holding = false
@@ -22,6 +23,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if holding:
 		holdsec+=delta
+		countdown.text = str(int(4 - holdsec))
 		
 		if holdsec >= 3: 
 			Global.tutorial_done = true
@@ -71,3 +73,4 @@ func _on_skip_button_down() -> void:
 
 func _on_skip_button_up() -> void:
 	holding = false
+	countdown.text = ""

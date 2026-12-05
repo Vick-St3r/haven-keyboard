@@ -5,7 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://cbkbu7sakkags" path="res://assets/score/normalpaperfixed.png" id="4_68bkv"]
 [ext_resource type="FontFile" uid="uid://lsxuyc7dq7r5" path="res://assets/font/Pangolin-Regular.ttf" id="5_68bkv"]
 [ext_resource type="Texture2D" uid="uid://cc20s4ejkljf6" path="res://assets/score/betterhands.png" id="5_xcjqx"]
+[ext_resource type="PackedScene" uid="uid://dwsfk8ht60uqk" path="res://scenes/reportcardmenu.tscn" id="6_3eqfp"]
 [ext_resource type="AudioStream" uid="uid://ud0k26tml8gc" path="res://assets/audio/death_by_smith.wav" id="6_xcjqx"]
+[ext_resource type="PackedScene" uid="uid://bvfgesyrw4r3t" path="res://scenes/reportcardrestart.tscn" id="8_x4ir2"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_xrivr"]
 font = ExtResource("5_68bkv")
@@ -1095,7 +1097,13 @@ offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("5_xcjqx")
 
+[node name="reportcardmenu" parent="." unique_id=2068913579 instance=ExtResource("6_3eqfp")]
+position = Vector2(562, 339)
+
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1348627177]
 stream = ExtResource("6_xcjqx")
 autoplay = true
 bus = &"Music"
+
+[node name="reportcardrestart" parent="." unique_id=1898727414 instance=ExtResource("8_x4ir2")]
+position = Vector2(585, 337)

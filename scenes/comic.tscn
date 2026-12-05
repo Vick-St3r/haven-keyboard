@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://ja5dcdjor11h" path="res://assets/comic/GAMECOMIC6.png" id="8_ogt5g"]
 [ext_resource type="AudioStream" uid="uid://c4t1m7mksa24j" path="res://assets/audio/intro.wav" id="9_drmm6"]
 [ext_resource type="Texture2D" uid="uid://bf46ojgnnpnqh" path="res://assets/comic/skipbutton.png" id="11_ogt5g"]
+[ext_resource type="Texture2D" uid="uid://bp8tveqcdtdmu" path="res://assets/comic/grayskipbutton.png" id="12_01uqq"]
 [ext_resource type="FontFile" uid="uid://lsxuyc7dq7r5" path="res://assets/font/Pangolin-Regular.ttf" id="12_drmm6"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_mq60m"]
@@ -77,6 +78,7 @@ offset_top = 17.0
 offset_right = 1129.0
 offset_bottom = 121.0
 texture_normal = ExtResource("11_ogt5g")
+texture_pressed = ExtResource("12_01uqq")
 
 [node name="subtext" type="Label" parent="." unique_id=230245668]
 offset_left = 984.0

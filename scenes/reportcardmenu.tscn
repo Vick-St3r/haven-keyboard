@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://dwsfk8ht60uqk"]
+
+[ext_resource type="Script" uid="uid://cq3ckfewy7qks" path="res://reportcardmenu.gd" id="1_gv75s"]
+[ext_resource type="Texture2D" uid="uid://ds3qtmixycnl7" path="res://assets/score/reportcarddarkest.png" id="2_vef36"]
+[ext_resource type="Texture2D" uid="uid://dfkpcxsfdvxd2" path="res://assets/score/reportcardwhite.png" id="3_lxvh4"]
+[ext_resource type="Texture2D" uid="uid://b58r2ulj0pxta" path="res://assets/score/reportcarddark.png" id="4_h2jqd"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_isi07"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_vef36")
+}],
+"loop": 1,
+"name": &"click",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_lxvh4")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_h2jqd")
+}],
+"loop": 1,
+"name": &"hover",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gv75s"]
+size = Vector2(318, 92.25)
+
+[node name="reportcardmenu" type="Node2D" unique_id=2068913579]
+position = Vector2(220, 179)
+script = ExtResource("1_gv75s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=583346174]
+sprite_frames = SubResource("SpriteFrames_isi07")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=970834530]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=285446637]
+position = Vector2(424, -278.125)
+shape = SubResource("RectangleShape2D_gv75s")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_shape_entered" from="Area2D" to="." method="_on_area_2d_area_shape_entered"]
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
+[connection signal="mouse_shape_entered" from="Area2D" to="." method="_on_area_2d_mouse_shape_entered"]
+[connection signal="mouse_shape_exited" from="Area2D" to="." method="_on_area_2d_mouse_shape_exited"]

@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://d0qjnuabk3das" path="res://assets/comic/inbetween2.png" id="6_618hr"]
 [ext_resource type="Texture2D" uid="uid://ja5dcdjor11h" path="res://assets/comic/GAMECOMIC6.png" id="8_ogt5g"]
 [ext_resource type="AudioStream" uid="uid://c4t1m7mksa24j" path="res://assets/audio/intro.wav" id="9_drmm6"]
+[ext_resource type="Texture2D" uid="uid://bf46ojgnnpnqh" path="res://assets/comic/skipbutton.png" id="11_ogt5g"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_mq60m"]
 
@@ -62,3 +63,12 @@ sprite_frames = SubResource("SpriteFrames_ioge6")
 stream = ExtResource("9_drmm6")
 autoplay = true
 bus = &"Music"
+
+[node name="skip" type="TextureButton" parent="." unique_id=1365967836]
+offset_left = 984.0
+offset_top = 17.0
+offset_right = 1129.0
+offset_bottom = 121.0
+texture_normal = ExtResource("11_ogt5g")
+
+[connection signal="pressed" from="skip" to="." method="_on_skip_pressed"]

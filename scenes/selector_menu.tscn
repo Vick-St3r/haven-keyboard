@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://ci4m2v6tb7let" path="res://assets/selectormenu/hardcorebook.png" id="2_3d1xg"]
 [ext_resource type="Texture2D" uid="uid://cqqloyk5qjl8h" path="res://assets/selectormenu/tutorialbook.png" id="3_d1dru"]
 [ext_resource type="Texture2D" uid="uid://bwdvvoryw5m1j" path="res://assets/selectormenu/normalbook.png" id="4_3kvbx"]
+[ext_resource type="Texture2D" uid="uid://24ubg4l5qdro" path="res://assets/selectormenu/notebookbackbutton.png" id="6_d1dru"]
+[ext_resource type="AudioStream" uid="uid://bwmeklxqgmwf" path="res://assets/audio/idk.wav" id="7_3kvbx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_isi07"]
 size = Vector2(331, 618.5)
@@ -53,6 +55,18 @@ texture = ExtResource("4_3kvbx")
 position = Vector2(3.5, -5.5)
 shape = SubResource("RectangleShape2D_mq60m")
 
+[node name="back" type="TextureButton" parent="." unique_id=1015131160]
+offset_left = 49.0
+offset_top = 32.0
+offset_right = 159.0
+offset_bottom = 114.0
+texture_normal = ExtResource("6_d1dru")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=582282139]
+stream = ExtResource("7_3kvbx")
+autoplay = true
+bus = &"Music"
+
 [connection signal="input_event" from="hardcore/Area2D" to="." method="_on_area_2d_input_event"]
 [connection signal="mouse_shape_entered" from="hardcore/Area2D" to="." method="_on_area_2d_mouse_shape_entered"]
 [connection signal="mouse_shape_exited" from="hardcore/Area2D" to="." method="_on_area_2d_mouse_shape_exited"]
@@ -62,3 +76,4 @@ shape = SubResource("RectangleShape2D_mq60m")
 [connection signal="input_event" from="normal/normal" to="." method="_on_normal_input_event"]
 [connection signal="mouse_shape_entered" from="normal/normal" to="." method="_on_normal_mouse_shape_entered"]
 [connection signal="mouse_shape_exited" from="normal/normal" to="." method="_on_normal_mouse_shape_exited"]
+[connection signal="pressed" from="back" to="." method="_on_back_pressed"]

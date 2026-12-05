@@ -31,6 +31,7 @@
 [ext_resource type="PackedScene" uid="uid://c7f86idp0asoc" path="res://scenes/combo_sfx.tscn" id="29_ia3t8"]
 [ext_resource type="AudioStream" uid="uid://bthimpgjwbhkj" path="res://assets/audio/nextroundsfx.wav" id="30_ve4gx"]
 [ext_resource type="PackedScene" uid="uid://d2sl8c024qyem" path="res://scenes/score_popup.tscn" id="31_qp6f3"]
+[ext_resource type="PackedScene" uid="uid://ce03ob66m0qjo" path="res://scenes/sharpener.tscn" id="32_15o5a"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
 animations = [{
@@ -344,6 +345,9 @@ bus = &"SFX"
 
 [node name="ScorePopup" parent="." unique_id=1036565579 instance=ExtResource("31_qp6f3")]
 label_settings = null
+
+[node name="sharpener" parent="." unique_id=937737493 instance=ExtResource("32_15o5a")]
+position = Vector2(562, 321)
 
 [connection signal="text_changed" from="TextEdit" to="." method="_on_text_edit_text_changed"]
 [connection signal="frame_changed" from="lefthand" to="lefthand" method="_on_frame_changed"]

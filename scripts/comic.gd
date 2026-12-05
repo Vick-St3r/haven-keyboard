@@ -2,6 +2,9 @@ extends Node2D
 
 @onready var comic: AnimatedSprite2D = $AnimatedSprite2D
 @onready var skip = $skip
+
+var holdsec = 0
+var holding = false
 var tween: Tween
 
 # Called when the node enters the scene tree for the first time.
@@ -17,7 +20,12 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	if holding:
+		holdsec+=delta
+		
+		if holdsec >= 3: 
+			holding = false
+			TransitionManager.go_to_scene("res://scenes/selector_menu.tscn")
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
@@ -50,5 +58,14 @@ func fade_frame() -> void:
 	tween.set_trans(Tween.TRANS_SINE) 
 	tween.set_ease(Tween.EASE_OUT)
 
-func _on_skip_pressed() -> void:
-	TransitionManager.go_to_scene("res://scenes/selector_menu.tscn")
+
+
+#func _on_skip_pressed() -> void:
+		#TransitionManager.go_to_scene("res://scenes/selector_menu.tscn")
+
+func _on_skip_button_down() -> void:
+	holding = true
+	holdsec = 0.0
+
+func _on_skip_button_up() -> void:
+	holding = false

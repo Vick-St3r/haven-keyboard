@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bpsene4t7whqx"]
 
 [ext_resource type="Script" uid="uid://dtjnm4dytpv32" path="res://scripts/hardcore_game.gd" id="1_e64g8"]
-[ext_resource type="Texture2D" uid="uid://gowqwrakqxid" path="res://assets/maingame/hardcoreoption2.png" id="2_ia3t8"]
-[ext_resource type="Texture2D" uid="uid://kpj48414w7s0" path="res://assets/maingame/topofdesk.png" id="3_ia3t8"]
+[ext_resource type="Texture2D" uid="uid://c2js10dya8fn5" path="res://assets/maingame/hardcoreoption1.png" id="2_qp6f3"]
+[ext_resource type="Texture2D" uid="uid://dw68vrff53t75" path="res://assets/maingame/topofdeskred.png" id="3_15o5a"]
 [ext_resource type="Texture2D" uid="uid://71xhl7ul8is4" path="res://assets/righthand/handframe1.png" id="4_ve4gx"]
 [ext_resource type="Texture2D" uid="uid://drubkmm0fqx7o" path="res://assets/righthand/handframe2.png" id="5_qp6f3"]
 [ext_resource type="Texture2D" uid="uid://cveluhx3ch4iu" path="res://assets/righthand/handframe3.png" id="6_15o5a"]
@@ -154,12 +154,12 @@ offset_left = 2.0
 offset_top = 3.0
 offset_right = 1154.0
 offset_bottom = 651.0
-texture = ExtResource("2_ia3t8")
+texture = ExtResource("2_qp6f3")
 
 [node name="deskpaper" type="TextureRect" parent="." unique_id=837888128]
 offset_right = 1152.0
 offset_bottom = 648.0
-texture = ExtResource("3_ia3t8")
+texture = ExtResource("3_15o5a")
 
 [node name="hand" type="AnimatedSprite2D" parent="." unique_id=806426322]
 position = Vector2(979, 458)

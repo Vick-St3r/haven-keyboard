@@ -24,6 +24,7 @@ func _process(delta: float) -> void:
 		holdsec+=delta
 		
 		if holdsec >= 3: 
+			Global.tutorial_done = true
 			holding = false
 			TransitionManager.go_to_scene("res://scenes/selector_menu.tscn")
 

@@ -32,7 +32,7 @@ func _process(delta: float) -> void:
 			TransitionManager.go_to_scene("res://scenes/selector_menu.tscn")
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseButton:
+	if event is InputEventMouseButton && !skip.is_hovered():
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			if comic.frame == 4:
 				Global.comic_frame = comic.frame +1

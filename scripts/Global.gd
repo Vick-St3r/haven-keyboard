@@ -10,3 +10,6 @@ const tutorial_text_original = "This is the tutorial! Type what you see on the g
 var comic_frame: int = 0
 
 var visualeffects = true
+
+# defaults to normal mode
+var last_played_mode_scene = "res://scenes/main_game.tscn"

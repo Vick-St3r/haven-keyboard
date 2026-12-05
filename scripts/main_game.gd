@@ -36,6 +36,7 @@ var going = true
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Global.last_played_mode_scene = get_tree().current_scene.scene_file_path
 	#check if text files exist
 	var textsCount = 0
 	#for file in DirAccess.get_files_at(textFilesUserPath):

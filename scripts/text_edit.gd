@@ -325,5 +325,8 @@ func _gui_input(event: InputEvent) -> void:
 	# return to main menu
 	if event is InputEventKey:
 		if event.keycode == KEY_QUOTELEFT:
+			# disable tutorial mode in case player exits during tutorial
+			Global.tutorial_done = true
+			Global.tutorial = false
 			TransitionManager.go_to_scene("res://scenes/background.tscn")
 			accept_event()

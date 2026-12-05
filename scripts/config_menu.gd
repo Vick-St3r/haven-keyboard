@@ -8,6 +8,13 @@ extends Node2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	# load last value for visual effects option
+	if Global.visualeffects:
+		oncircle.visible = true
+		offcircle.visible = false
+	else:
+		oncircle.visible = false
+		offcircle.visible = true
 	pass # Replace with function body.
 
 

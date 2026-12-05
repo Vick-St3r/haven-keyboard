@@ -269,6 +269,7 @@ position = Vector2(578, 327)
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1965368242]
 stream = ExtResource("25_mp5ul")
 autoplay = true
+bus = &"Music"
 
 [node name="Label" type="Label" parent="." unique_id=1829844784]
 offset_left = 369.0

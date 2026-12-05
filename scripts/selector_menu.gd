@@ -65,3 +65,6 @@ func _on_tutorial_mouse_shape_exited(shape_idx: int) -> void:
 func _on_tutorial_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		TransitionManager.go_to_scene("res://scenes/comic.tscn")
+
+func _on_back_pressed() -> void:
+	TransitionManager.go_to_scene("res://scenes/background.tscn")

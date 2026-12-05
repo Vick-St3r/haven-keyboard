@@ -1,6 +1,7 @@
 extends Node2D
 
 @onready var comic: AnimatedSprite2D = $AnimatedSprite2D
+@onready var skip = $skip
 var tween: Tween
 
 # Called when the node enters the scene tree for the first time.
@@ -48,3 +49,6 @@ func fade_frame() -> void:
 	tween.tween_property(comic, "modulate:a", 1.0, 3.0) 
 	tween.set_trans(Tween.TRANS_SINE) 
 	tween.set_ease(Tween.EASE_OUT)
+
+func _on_skip_pressed() -> void:
+	TransitionManager.go_to_scene("res://scenes/selector_menu.tscn")

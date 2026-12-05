@@ -90,14 +90,3 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
-
-# for testing only, replace these with actual buttons later
-func _input(event: InputEvent) -> void:
-	if event is InputEventKey:
-		print("A")
-		if event.keycode == KEY_TAB:
-			# restart
-			get_tree().change_scene_to_file("res://scenes/main_game.tscn")
-		if event.keycode == KEY_ENTER:
-			# return to main menu
-			get_tree().change_scene_to_file("res://scenes/background.tscn")

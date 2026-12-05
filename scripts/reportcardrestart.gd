@@ -22,4 +22,4 @@ func _on_area_2d_mouse_shape_exited(shape_idx: int) -> void:
 func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		button.play("click")
-		TransitionManager.go_to_scene("res://scenes/main_game.tscn")
+		TransitionManager.go_to_scene(Global.last_played_mode_scene)

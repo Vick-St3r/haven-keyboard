@@ -58,7 +58,7 @@ func _on_text_changed() -> void:
 	tween.tween_property(righthand, "position", Vector2(979, 458), 0.1)
 	if !main_game.badSentenceDone:
 		process_input_A()
-		accuracy = float(total_chars_typed - wrong_chars_typed) / total_chars_typed * 100
+		accuracy = max(0, float(total_chars_typed - wrong_chars_typed) / total_chars_typed * 100)
 	else:
 		process_input_B()
 		if !Global.tutorial && particles != null && Global.visualeffects:

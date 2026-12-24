@@ -114,7 +114,7 @@ func swapAtIndex(arr, index):
 	return arr;
 
 func startTimer():
-	Global.timeLimit = originalText.split(" ", false).size() * 1.8;
+	Global.timeLimit = originalText.split(" ", false).size() * 2.5;
 	timeLeft = Global.timeLimit;
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

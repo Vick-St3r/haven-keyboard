@@ -5,7 +5,7 @@ extends Control
 const font = preload("res://assets/font/Mogra-Regular.ttf")
 var tween: Tween
 
-func floating_label(text: String, spawn_position: Vector2):
+func floating_label(text: String, spawn_position: Vector2, font_size):
 	#create + set up label
 	var label = RichTextLabel.new()
 	label.bbcode_enabled = true
@@ -13,9 +13,9 @@ func floating_label(text: String, spawn_position: Vector2):
 	label.scroll_active = false
 	label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	label.clip_contents = false
-	label.add_theme_font_size_override("normal_font_size", 60)
+	label.add_theme_font_size_override("normal_font_size", font_size)
 	label.add_theme_font_override("normal_font", font)
-	label.add_theme_constant_override("outline_size", 10)
+	label.add_theme_constant_override("outline_size", font_size / 6.0)
 	label.add_theme_color_override("font_outline_color", Color.BLACK)
 	label.text = "[rainbow freq=0.1 sat=0.5 val=1.0 speed=20.0]" + text + "[/rainbow]"
 	#label.label_settings = label_settings

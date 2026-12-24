@@ -168,7 +168,7 @@ func was_new_word_added():
 
 func play_score_popup():
 	if !Global.tutorial:
-		score_popup.floating_label("+" + str(points_to_add), Vector2(200 + randf_range(-50, 50), 500 + randf_range(-50, 50)))
+		score_popup.floating_label("+" + str(points_to_add), Vector2(200 + randf_range(-50, 50), 500 + randf_range(-50, 50)), 40 + min(combo, 7) * 7)
 
 func play_combo_effects():
 	# set intensity depending on combo
